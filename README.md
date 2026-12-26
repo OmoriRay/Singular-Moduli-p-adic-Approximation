@@ -1,6 +1,8 @@
 # Uniform p-adic Separation of Singular Moduli, Truncated Orbit Averages, and Lower Bounds for Primes with Prescribed CM in Reduction
 
-Paper 5, version 1.0.0, December 26, 2026.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25656611.svg)](https://doi.org/10.5281/zenodo.25656611)
+
+Paper 5, version 1.0.0, December 26, 2026. Concept DOI: `10.5281/zenodo.25656611` (v1.0.0: `10.5281/zenodo.25656612`).
 
 **Sole responsible author** omoriray
 
