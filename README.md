@@ -2,11 +2,14 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25656611.svg)](https://doi.org/10.5281/zenodo.25656611)
 
-Paper 5, version 1.0.0, December 26, 2026. Concept DOI: `10.5281/zenodo.25656611` (v1.0.0: `10.5281/zenodo.25656612`).
+Paper 5, version 2.0.0, December 26, 2026.
 
 **Sole responsible author** omoriray
 
-**Methodology and AI Assistance Disclosure** appears immediately after
+The v2.0.0 release candidate uses the [concept DOI](https://doi.org/10.5281/zenodo.25656611).
+The [v1.0.0 record](https://doi.org/10.5281/zenodo.25656612) remains available.
+
+**Methodology and AI Assistance Disclosure** appears in
 Section 1.1 in both editions. OpenAI and Gemini assisted with mathematical
 research, drafting, internal auditing and computational verification.
 OpenAI Codex prepared the English editions and ran the checks in Appendix B.
@@ -16,28 +19,29 @@ The preprint has undergone internal review. No external peer review is claimed.
 - [Journal template](paper/tlms-submission.pdf) and [standalone LaTeX](paper/tlms-submission.tex)
 
 Both editions contain the same mathematics, appendices and bibliography.
-The journal edition is a template. Before submission, replace
-`[Human Author(s)]` and the PDF author, complete the address and email,
-verify the proofs and sources, and confirm the disclosure, including
-tool versions and contributions, against the project records.
-Include the disclosure and its location in the submission form.
+The journal template retains commented contact fields for submission.
 
 ## Results and limits
 
-Theorems A through C treat ordinary centers, two-point separation and
-sparsity of exceptional discriminants. Theorem D counts good reduction
-primes for a prescribed imaginary quadratic field under the stated
-curve and field hypotheses. D1 requires positive upper relative density
-of prime conductors whose numerator factors are all supersingular for
-the twist. D2 and D3 count both reduction types unconditionally.
-Theorem E bounds the average proximity after omission of one closest
-root, uniformly in the prime and the integral center. Its constant is
-ineffective. The locally rational closest root for a general non-CM
-algebraic center remains open.
+- Theorem A gives an unconditional lower bound of order log x / log log x
+  for all sufficiently large x, over every number field, for a geometrically
+  non-CM elliptic curve and any prescribed imaginary quadratic field.
+  It counts ordinary and supersingular places together.
+- Proposition 1.1 (D1) gives a supersingular bound over the rationals
+  infinitely often. It assumes positive upper relative density of prime
+  conductors whose numerator factors above a fixed cutoff are all good
+  supersingular primes. Neither result assumes an approximation conjecture.
+- Theorems B and C cover ordinary and nonintegral centers and uniform
+  separation, including primes 2 and 3. Theorem D bounds exceptional
+  discriminants for A > 6 and gives local rigidity for A >= 6.
+- Theorem E bounds the orbit average after omitting one closest root.
+  Corollary (E2) gives an iterated-logarithm count of exceptional class
+  polynomial values. The locally rational closest root remains open
+  for general non-CM algebraic centers.
 
-Appendix A gives an alternative batch argument using primitive ideals.
-Appendix B describes finite computational checks. No conjectural
-approximation estimate enters the proofs.
+Appendix A gives a second proof of Theorem A using qualitative density
+zero and Theorem E, plus a primitive-ideal estimate for batch heights.
+Appendix B describes all four supplementary verification scripts.
 
 ## Reproduce
 
@@ -70,6 +74,7 @@ the committed copies. Both modes run these programs.
 python -B scripts/verify_cm_separation.py
 python -B scripts/verify_round2b.py
 python -B scripts/verify_round3_audit.py
+python -B scripts/verify_v2_upgrades.py
 ```
 
 Use [CITATION.cff](CITATION.cff) for citation metadata. See

@@ -3,7 +3,7 @@
 \usepackage{microtype}
 \usepackage[hidelinks,unicode,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={Uniform p-adic Separation of Singular Moduli, Truncated Orbit Averages, and Lower Bounds for Primes with Prescribed CM in Reduction},
-  pdfauthor={Human Author(s)}}
+  pdfauthor={omoriray}}
 \setlength{\emergencystretch}{2em}
 \setlength{\textwidth}{5.65in}
 \setlength{\textheight}{8.5in}
@@ -14,6 +14,7 @@
 \renewcommand{\thetheorem}{\Alph{theorem}}
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 \numberwithin{equation}{section}
@@ -35,42 +36,107 @@
 \DeclareMathOperator{\gen}{gen}
 \title[Separation of singular moduli and CM reductions]{Uniform $p$-adic Separation of Singular Moduli,
 Truncated Orbit Averages, and Lower Bounds for Primes with Prescribed CM in Reduction}
-\author{[Human Author(s)]}
+\author{omoriray}
 % \address{[Institution and postal address]}
 % \email{[Corresponding author's email]}
-\date{December 26, 2026 (v1.0.0)}
+\date{December 26, 2026 (v2.0.0)}
 \subjclass[2020]{Primary 11G15, 11J61; Secondary 11F37, 11G05, 11R52}
 \keywords{Singular moduli, $p$-adic approximation, complex multiplication,
 supersingular primes, Brandt matrices, ternary quadratic forms}
 \begin{document}
 \begin{abstract}
-We bound the $p$-adic proximity of two distinct singular moduli by
-four times the logarithm of the product of their absolute discriminants.
-For two distinct roots of the same class polynomial the bound is six times
-the logarithm of the absolute discriminant. After removing one closest root from
-a CM orbit, the sum of the proximities over the remaining roots,
-divided by the full orbit size, is uniformly bounded even for
-moving integral centers. We prove this by counting congruence lines
-in a quaternion order and comparing leading coefficients along cyclic
-isogenies. For a class of rational elliptic curves we obtain two
-unconditional lower bounds for primes admitting a prescribed imaginary
-quadratic field in the geometric endomorphism algebra. These bounds count
-ordinary and supersingular reductions together. The supersingular
-bound assumes that the admissible prime conductors have positive
-upper relative density among all primes.
-Bounding the contribution of one locally rational closest
-root remains open for general non-CM algebraic centers.
+For every geometrically non-CM elliptic curve over a number field
+and every imaginary quadratic field, we prove that at least a
+constant times $\log x/\log\log x$ good places of norm at most $x$
+admit that field in the geometric endomorphism algebra of the
+reduction, for all sufficiently large $x$. A separate supersingular
+bound over the rationals assumes positive upper relative density
+of suitable prime conductors. We prove uniform two-point $p$-adic
+separation of singular moduli, bound the orbit average after removing
+one closest root, and obtain an iterated-logarithm bound for
+exceptionally small class polynomial values. The contribution of
+a single locally rational closest root remains open for general
+non-CM algebraic centers.
 \end{abstract}
 \maketitle
 
 \tableofcontents
 
-\section{Separation and exceptional roots}\label{local}
-An orbit of singular moduli can meet a very small ball in just one
-point. This distinction between the nearest point and the rest of the
-orbit matters twice. In a single orbit it leads to a derivative of the
-class polynomial. In a family of orbits it allows us to discard at most
-one conductor for each prime under consideration.
+\section{Prescribed CM and local separation}\label{local}
+\subsection{Methodology and AI Assistance Disclosure}
+% BEGIN_DISCLOSURE
+omoriray directed the project and is solely responsible for this paper.
+OpenAI and Gemini assisted with mathematical research, drafting,
+internal auditing and computational verification. OpenAI Codex
+prepared the English text from the project proofs and internal
+referee report, incorporated corrections and ran the verification
+programs. Appendix~B describes the checks. The programs accompany
+the preprint in the \texttt{scripts} directory. Internal review and
+finite computations do not constitute external peer review.
+% END_DISCLOSURE
+
+\subsection{The number-field bound}
+Let $F$ be a number field, $E/F$ a geometrically non-CM elliptic
+curve and $K$ an imaginary quadratic field of discriminant $d$.
+Write $\widetilde\pi_{E/F}(x,K)$ for the number of finite places
+$v$ of good reduction with $Nv=\#k_v\le x$ and
+\[
+ K\hookrightarrow\End_{\bar k_v}(E_v)\otimes_\Z\Q .
+\]
+Each place counts once, irrespective of residue degree or the
+number of embeddings. A superscript $\ssup$ restricts to
+supersingular reduction.
+
+\begin{theorem}\label{A}
+For every such $E,F,K$, unconditionally for all sufficiently large $x$,
+\[
+ \widetilde\pi_{E/F}(x,K)\gg_{E,F,K}\frac{\log x}{\log\log x}.
+\]
+\end{theorem}
+For this same count David, Fu and Wang
+\cite[Corollary 1.2]{DFW} obtain $(\log\log x)^{1/2-\eps}$
+for each $0<\eps<1/2$ and all sufficiently large $x$.
+Ordinary places contribute when the geometric endomorphism field
+is $K$, supersingular places when the residue characteristic does
+not split in $K$. Theorem~\ref{A} counts the two types together.
+
+For $F=\Q$ put $U_f=|\Num H_{df^2}(j_E)|$, taking the reduced
+numerator of the class polynomial value. Elkies \cite{Elk87}
+proved infinitude of supersingular primes over $\Q$.
+To impose the additional field condition we give a separate result.
+
+\begin{proposition}\label{density}
+Suppose that for some fixed $Y_0$ the primes $\ell$ for which
+every prime divisor $p>Y_0$ of $U_\ell$ is good supersingular
+for $E$ have positive upper relative density among primes. Then
+\begin{equation}\label{D1}
+ \widetilde\pi^{\ssup}_{E/\Q}(x,K)\gg_{E,K}
+ \frac{\log x}{(\log\log x)^2}\quad\text{for infinitely many }x .
+\end{equation}
+\end{proposition}
+Here density uses the limsup of the counting ratio to $\pi(Z)$.
+One may fix the least positive integer cutoff giving positive
+density, so the implied constant depends only on $E,K$.
+
+Wang \cite[Proposition 4.4 and Theorem 4.3]{Wang} treats
+$K=\Q(\sqrt{-\Delta})$ for squarefree $\Delta\equiv7\bmod8$,
+$2\mid\Num(j_E)$ and type $I_0^*$ at each odd bad prime.
+With the uniform approximation assumption of Conjecture 2(2)
+there, the supersingular branch yields $(\log x)^{1-\mu}$
+infinitely often, and the alternative total bound is
+$(\log x)^{1/2}/(\log\log x)^2$. The prime-conductor condition
+for the twist in that branch implies ours since twists agree
+geometrically away from finitely many primes.
+For fixed $\mu>0$, \eqref{D1} improves the first scale and uses
+no approximation conjecture.
+
+Section~\ref{batch} proves both results. We choose many conductors
+with comparable class numbers. A single ordinary place can occur
+in only one row, while a supersingular place can have an exceptionally
+close root in only one row. After deleting these rows we count the
+remaining coincidences by degrees of homomorphisms.
+Appendix~\ref{alternative} gives a second proof of Theorem~\ref{A}
+using Theorem~\ref{E}.
 
 \subsection{Notation and scope}
 Fix embeddings of $\overline{\Q}$ in $\C$ and in each $\C_p$.
@@ -105,7 +171,7 @@ for a uniform mean estimate and studies its consequences for reductions.
 The discriminant formulation used here is comparable to the orbit-size
 formulation for large $N$, since the class number formula and Siegel's
 bound give $\log h(D)\sim\tfrac12\log N$.
-Theorems~\ref{A}--\ref{C} concern individual distances.
+Theorems~\ref{B}--\ref{D} concern individual distances.
 Section~\ref{batch} changes the order of counting primes and conductors.
 Section~\ref{average} treats all but one summand for a single conductor.
 In particular, a bound for a product over two CM orbits, as in the
@@ -122,21 +188,6 @@ We use the standard Weierstrass, isogeny and good reduction theorems
 \cite{Silverman}, Serre--Tate theory \cite{Katz} and the rigidity
 of homomorphisms of abelian schemes \cite{KM,Mumford}.
 The analytic and spectral inputs are stated where used.
-No argument assumes an unproved conjecture or a speculative framework.
-The density hypothesis in Theorem~\ref{D} applies only to its
-supersingular implication.
-
-\subsection*{Methodology and AI Assistance Disclosure}
-% BEGIN_DISCLOSURE
-The human authors are responsible for the arguments and conclusions.
-OpenAI and Gemini assisted with mathematical research, drafting,
-internal auditing and computational verification. OpenAI Codex
-prepared the English text from the project proofs and internal
-referee report, incorporated corrections and ran the verification
-programs. Appendix~B describes the checks. The programs accompany
-the preprint in the \texttt{scripts} directory. Internal review and
-finite computations do not constitute external peer review.
-% END_DISCLOSURE
 
 \subsection{Marked discs}
 A marking identifies the special fiber with a fixed elliptic curve
@@ -212,7 +263,7 @@ The precision is exactly the valuation of the difference, with no
 rounding to an integral power of $p$.
 
 \subsection{Ordinary centers}
-\begin{theorem}\label{A}
+\begin{theorem}\label{B}
 If $\alpha\in\C_p$ is not a singular modulus and either
 $|\alpha|_p>1$ or $\bar\alpha$ is ordinary, then
 $\sup_j R_p(j;\alpha)<\infty$ over all singular moduli.
@@ -342,7 +393,7 @@ contradicts minimality. Finally $\log p/(p-1)\le\log2<\tfrac12\log P$.
 \end{proof}
 
 \subsection{The two wild discs}
-\begin{theorem}\label{B}
+\begin{theorem}\label{C}
 For distinct singular moduli $j_1,j_2$, including conjugates, put
 $P=N_1N_2$. For every prime $p$,
 \begin{align}
@@ -443,112 +494,88 @@ $2M+(2+8r)\log2\le3\log(4P)$.
 \end{proof}
 
 \subsection{Exceptional discriminants}
-\begin{theorem}\label{C}
-Fix $p$, $\alpha\in\C_p$ and $A>8$. Write $\beta=A/4-1$ and let
-$N_j$ be the absolute discriminant of the CM order of $j$.
-The singular moduli satisfying $R_p(j;\alpha)>A\log N_j$
-include at most one with $N_j$ in any closed interval
-$[Y,Y^\beta]$, $Y>1$. Their count up to $X\ge3$ is at most
+\begin{theorem}\label{D}
+Fix $p$ and $\alpha\in\C_p$. Call a singular modulus exceptional if
+$R_p(j;\alpha)>A\log N_j$, where $N_j$ is its absolute order
+discriminant. For $A\ge6$ there is at most one per discriminant
+and for algebraic $\alpha/\Q_p$ it belongs to $\Q_p(\alpha)$.
+
+For $A>6$ put $b=A/3-1$, $H=4^{1/(b-1)}$. Each closed block
+$[Y,Y^b/4]$ with $Y>H$ contains at most one exceptional size.
+The count up to $X\ge3$ is $O_A(1+\log\log X)$ uniformly in
+$p,\alpha$. For $A>8$, with $\beta=A/4-1$, each $[Y,Y^\beta]$,
+$Y>1$, works and the count is at most
 \[
  1+\left\lfloor\frac{\log(\log X/\log3)}{\log\beta}\right\rfloor .
 \]
-Already for $A\ge6$ there is at most one per discriminant, and
-if $\alpha$ is algebraic over $\Q_p$ each lies in $\Q_p(\alpha)$.
 \end{theorem}
 \begin{proof}
-For two exceptions ordered by $N_1\le N_2$,
-$A\log N_1<\min_i R_p(j_i;\alpha)\le4\log(N_1N_2)$.
-Thus $\log N_2>\beta\log N_1$. Iteration gives both assertions,
-including the closed endpoints. Use \eqref{same} for uniqueness
-at fixed $D$. The local Galois group fixing $\alpha$ preserves
-the polynomial and valuation and hence fixes the unique exception.
+Use \eqref{same} and the ultrametric inequality for uniqueness.
+The local Galois group fixing $\alpha$ preserves the polynomial
+and depth, hence fixes the unique exception. For distinct exceptions
+ordered by $N_1\le N_2$, \eqref{global} gives
+\begin{equation}\label{C1}
+ A\log N_1<3\log(4N_1N_2),\qquad
+ \log(N_2/H)>b\log(N_1/H).
+\end{equation}
+Thus $N_2>N_1^b/4$. Starting at $Y_0=\max(3,2H)$, iteration of
+\eqref{C1} bounds the count for $X\ge Y_0$ by
+\begin{equation}\label{C2}
+ \#\{D:3\le|D|<Y_0\}+1+
+ \left\lfloor\frac{\log(\log(X/H)/\log(Y_0/H))}{\log b}\right\rfloor .
+\end{equation}
+Below $Y_0$ only the first term of \eqref{C2} is needed.
+The other bound in \eqref{global} gives $\log N_2>\beta\log N_1$,
+so for $A>8$ we can start at 3 without shifting.
 \end{proof}
 
-\section{Primes with prescribed CM in reduction}\label{batch}
-\subsection{Three lower bounds}
-Let $E/\Q$ be non-CM, $2\mid\Num(j_E)$, and suppose that every
-odd bad prime has Kodaira type $I_0^*$. Let $\Delta>0$ be squarefree,
-$\Delta\equiv7\bmod8$, $d=-\Delta$, $K=K_d$. Write
-$\widetilde\pi_E(x,K)$ for the number of good primes $p\le x$
-such that $K$ embeds in $\End^0(E_{\overline{\F}_p})$, and add
-a superscript $\ssup$ to count only supersingular reductions.
-Put $J_0=j_E$, $U_f=|\Num H_{df^2}(J_0)|$ and let $E'$ be the
-quadratic twist by the product of the odd bad primes.
-Elkies \cite{Elk87} proved infinitude of supersingular primes over
-$\Q$. Prescribing $K$ also imposes a nonsplitting condition there.
-We use the setting of \cite{Wang}.
-
-\begin{theorem}\label{D}
-Suppose the primes $\ell$ for which every prime divisor of
-$U_\ell=|\Num H_{d\ell^2}(j_E)|$ is supersingular for $E'$
-have positive upper relative density among primes. Then
-\begin{equation}\tag{D1}\label{D1}
- \widetilde\pi_E^{\ssup}(x,K)\gg_{E,d}
- \frac{\log x}{(\log\log x)^2}\quad\text{for infinitely many }x .
-\end{equation}
-Without any density or approximation hypothesis we have
-\begin{align}
- \widetilde\pi_E(x,K)&\gg_{E,d}\sqrt{\log x/\log\log x}
- &&\text{for all sufficiently large }x,\tag{D2}\label{D2}\\
- \widetilde\pi_E(x,K)&\gg_{E,d}\frac{\log x}{\log\log x}
- &&\text{for infinitely many }x.\tag{D3}\label{D3}
-\end{align}
-\end{theorem}
-Here upper relative density means the limsup of the counting ratio
-to $\pi(Z)$ as $Z\to\infty$. The condition concerns only the
-conductors $f=\ell$. A simultaneous condition on $f=a\ell$ for
-a family including $a=1$ implies the required inclusion of prime
-sets. Neither of the total counts separates the two reduction types.
-
-For comparison, Wang~\cite[Proposition~4.4 and Theorem~4.3]{Wang}
-uses the uniform estimate of Conjecture 2(2) there. Under the
-supersingular branch the resulting scale is $(\log x)^{1-\mu}$
-infinitely often. For each fixed $\mu>0$, the scale in \eqref{D1}
-is larger by a factor tending to infinity. For the total count
-our argument gives both \eqref{D2} and \eqref{D3}. The point is
-that one can choose a row after seeing the shared primes. Even a
-very close root can then spoil at most one row per prime.
-
-\subsection{The numerator identity}
-At an odd bad $p$, the separable cubic step of Tate's algorithm
-\cite{Tate} gives valuations at least $(1,1,2,2,3)$ on the
-Weierstrass coefficients in order. Completing the square leaves
+\section{Counting places by conductor}\label{batch}
+\subsection{A batch of comparable heights}
+Take a large integer $X$. For $s(f)=\sum_{r\mid f}1/r$ we have
+$\sum_{X\le f<2X}s(f)\le\sum_{r<2X}2X/r^2\le2\zeta(2)X$.
+Retain the set $\mathcal B$ of rows with $s(f)\le8\zeta(2)$,
+so $|\mathcal B|\ge3X/4$. Since
 \[
- Y^2=X^3+p b_2X^2+p^2 b_4X+p^3 b_6
+ \frac1{\zeta(2)s(f)}\le\prod_{q\mid f}(1-1/q)
+ \le\prod_{q\mid f}(1-\chi_d(q)/q)\le s(f)
 \]
-with $P(T)=T^3+b_2T^2+b_4T+b_6$ separable modulo $p$.
-The added terms $a_1^2/4,a_1a_3/2,a_3^2/4$ vanish after the
-respective divisions and reduction. Twisting by $pu$ with $u$
-a unit and scaling by $(p^2,p^3)$ gives $u^3P(T/u)$.
-This includes $p=3$. Other odd good places see only unit twists.
-Thus $E'$ has good reduction at every odd prime and $J_0\in\Z$
-by the parity assumption. At common good places reductions are
-geometrically isomorphic, so returning to $E$ costs at most the
-fixed number of its bad primes.
-
-For $J_0=u/v_0$ in lowest terms the cleared monic polynomial is
-a unit at primes dividing $v_0$ since it reduces to $u^{h_f}$
-there. Here $v_0=1$. Any prime of $U_f$ gives a root in the
-same disc. Two splits in $K$, so all CM roots are ordinary at
-two even for even $f$, whereas $J_0$ reduces to zero. Thus every
-divisor prime is odd and admits the required embedding by
-specialization. Non-CM excludes a zero factor, and we have exactly
-\begin{equation}\label{sum}
- \frac{\log U_f}{h_f}=\sum_{p\mid U_f}\frac{S_p(J_0;df^2)}{h_f}.
-\end{equation}
-
-\subsection{Archimedean size}
-For all sufficiently large $f$ we have
-\begin{equation}\label{size}
- \frac{h_f}{\sqrt5}\log N_f\le\log U_f
- \ll_{E,d} f\log(2f)\sum_{r\mid f}r^{-1}.
-\end{equation}
-Indeed the class number formula gives
+by $(1-1/q)^{-1}=(1+1/q)/(1-1/q^2)$, we have
+$h_f\asymp_K X$ on these rows. Indeed
 \begin{equation}\label{class}
  h_f=h(d)f\frac{w_{d,f}}{w_{d,1}}
- \prod_{q\mid f}(1-\chi_d(q)/q)\gg_d f/\log\log(10f)
+ \prod_{q\mid f}(1-\chi_d(q)/q),
 \end{equation}
-by Mertens' estimate. With $\log^\pm t=\max(0,\pm\log t)$,
+the unit index being at most three.
+
+Put $J=j_E$. For $a\in F^\times$ write
+$(a)=\mathfrak n(a)/\mathfrak d(a)$ with coprime integral ideals.
+Set $a_f=H_{df^2}(J)\ne0$ and $U_f=N\mathfrak n(a_f)$.
+At a denominator place the leading term has uniquely least
+valuation, so $\mathfrak d(a_f)=\mathfrak d(J)^{h_f}$.
+In particular over $\Q$, clearing a reduced denominator $v_0$
+leaves a numerator congruent to the $h_f$-th power of the original
+numerator modulo $v_0$. Taking the numerator after the field norm
+could cancel opposite valuations above the same prime.
+
+At each finite $v\mid p$ integral for $J$ fix one embedding into
+$\C_p$ throughout the batch. Write $S_v(f)=\sum_j R_p(j;J)$
+over all roots of $H_{df^2}$ and $m_v(f)$ for the number of
+positive summands. With ramification index $e_v$ and residue
+degree $f_v$, $\operatorname{ord}_v=e_v v_p$ on $F$.
+The norm identity, counting conjugate complex embeddings separately, is
+\begin{equation}\label{sum}
+\begin{aligned}
+ \log U_f&=\sum_{\sigma:F\hookrightarrow\C}\log|H_{df^2}(\sigma J)|
+                  +h_f\log N\mathfrak d(J)\\
+ &=\sum_{v\ {\rm finite},\ \operatorname{ord}_v J\ge0}e_v f_v S_v(f).
+\end{aligned}
+\end{equation}
+For each $J_0=\sigma J$ we claim
+\begin{equation}\label{size}
+ \frac{h_f}{\sqrt5}\log N_f\le\log|H_{df^2}(J_0)|
+ \ll_{E,F,K} f\log(2f)s(f).
+\end{equation}
+With $\log^\pm t=\max(0,\pm\log t)$,
 integrality and the height bound of Bilu, Habegger and K\"uhne
 \cite[Proposition 4.3]{BHK} give
 \[
@@ -593,55 +620,250 @@ of length at most $C_L\sqrt f$ in place of a shortest one gives
  \le\sum_{r\mid f}r\sum_{\substack{w\in rL\\0<|w|\le C_L\sqrt f}}|w|^{-2}
  \ll_L\log(2f)\sum_{r\mid f}r^{-1}
 \]
-by dyadic annuli. This proves \eqref{size}. Since
-$\sum_{X\le f\le2X}\sum_{r\mid f}r^{-1}\le2X\zeta(2)$, at least
-a fixed positive proportion of these integers satisfy
-$\log U_f\ll_{E,d}X\log X$.
-
-\subsection{Local layers and a sparse tail}
-For $p\mid U_f$ supersingular let $e$ be the reduction of $E'$.
-Since $J_0$ and $\xi_e$ belong to the same unramified integer
-ring, $v_p(J_0-\xi_e)\ge1$. Thus \eqref{katz} gives exactly
-\begin{equation}\label{shell}
- \frac{S_p(J_0;df^2)}{h_f}=\frac{m_e}{h_f}\delta_e\lambda_k\log p
- \qquad(k=v_p(f)\ge1,\ \delta_e\lambda_k<1).
+by dyadic annuli. Thus \eqref{sum} and \eqref{size} give fixed
+$L_F>0$, $C_F\ge1$ depending on $E,F,K$ with
+\begin{equation}\label{F5}
+ L_F X\log X\le\log U_f\le C_F X\log X\qquad(f\in\mathcal B).
 \end{equation}
-It suffices that $k\ge4$ at two, $k\ge2$ at three, or $k\ge1$
-at $p\ge5$. At two with $k=3$ the inert value can equal one.
-For $f=a\ell$ with $a<\ell$ and $p=\ell$ we have $k=1$.
-For large $\ell$ in this supersingular case it is inert and
-$\delta_e=1$ since $J_0\ne0,1728$. The contribution is then
-at most $\log\ell/(\ell+1)$.
+Each prime ideal of the numerator has norm at most $U_f$.
 
-We use Elkies' estimate \cite[Theorem B]{Elk91},
-$\pi_{E'}^{\ssup}(T)\ll_E T^{3/4}$. To recall the logarithmic
-saving in the count, for $p>3$ supersingular Frobenius satisfies
-$\pi^2=-p$ and normalizes the maximal order $R$ by Frobenius
-conjugation. The two orthogonal eigenlattices of conjugation have
-sum containing $2R$. The positive eigenspace lattice $R\cap\Q(\pi)$ has
-absolute trace determinant at least $p$, while $R$ has determinant
-$p^2$. Thus the rank-two negative eigenspace lattice has determinant $O(p)$.
-Minkowski gives a nonzero trace-zero element of norm $O(\sqrt p)$.
-Intersect its field with $R$ to obtain an optimal order of absolute
-discriminant $O(\sqrt p)$. For large $p$ this is smaller than $p$,
-and Deuring lifting puts $p$ in the numerator for that order.
-Over all absolute discriminants up to $Z$, each reduced form costs
-$O_E(\sqrt Z/a)$ by the Fourier bound above. For each
-$a\ll\sqrt Z$ there are $O(a)$ choices of $b$ and $O(Z/a)$ of $c$.
-The total logarithm is $O_E(Z^{3/2}\log(2Z))$.
-Set $Z=C\sqrt T$, divide by $\log(T/2)$ for $T/2<p\le T$
-and sum dyadically. Partial summation now gives
-\begin{equation}\label{tail}
- \sum_{\substack{p>Y\\p\ {\rm ss\ for}\ E'}}\frac{(\log p)^i}{p}
- \ll_E Y^{-1/4}(\log(2Y))^i,\qquad i=0,1 .
+\subsection{Ordinary places and deletion}
+Fix $Y\ge5$ above all bad characteristics, primes ramifying in
+$F$, divisors of $d$ and primes below nonunit places of $J(J-1728)$.
+Let $\mathcal V$ be the union of prime ideal divisors of the
+numerators above $p>Y$ in the full batch and $M=|\mathcal V|$.
+At each such $v$ a CM root reduces to $J$. Its curve $A$ acquires
+good reduction and specializes geometrically to $E_v$.
+Endomorphisms extend and specialize injectively since prime-to-$p$
+torsion specializes bijectively and a nonzero endomorphism has
+finite kernel. Thus $i:\OO_{df^2}\hookrightarrow R=\End_{\bar k_v}(E_v)$
+gives the required embedding of $K$, even for $p\mid f$.
+
+If ordinary, $R$ has conductor $g\mid f$ in $K$. For $\ell\ne p$
+and $\ell u=i(t)$, $t$ kills $A[\ell]$ by the torsion bijection.
+Factoring through $[\ell]$ in characteristic zero and cancelling
+$\ell$ in $R$ gives $u\in\operatorname{im}i$. Thus the index
+$f/g$ is a $p$-power. The ordinary Frobenius polynomial reduces
+to $T(T-\bar a_v)$ with distinct roots modulo $p$, so Frobenius
+generates the maximal split order over $\Z_p$ by Hensel's lemma.
+Hence $p\nmid g$. At most one $f=gp^k$ lies in $[X,2X)$, since
+two distinct candidates have ratio at least two.
+
+Put $T_X=8\log(4|d|X^2)\le24\log X$ for large $X$.
+By Theorem~\ref{C} and ultrametricity at most one root in the
+entire batch has depth $>T_X$ at a given place.
+Delete the unique row at each ordinary $v\in\mathcal V$.
+At each supersingular member and each integral place for $J$
+above $p\le Y$, including bad places, delete the row of such a
+deep root if present. With $n_F=[F:\Q]$ the survivors satisfy
+\[
+ |\mathcal B'|\ge|\mathcal B|-M-n_F\pi(Y),\qquad
+ S_v(f)\le T_X m_v(f).
+\]
+For fixed small places dispersal \cite[Theorem B]{HMS} puts at
+most $\eps h_f$ roots in a sufficiently small fixed ball for all
+large $X$. The rest have bounded depth. Thus $S_v(f)/h_f\le
+\eps T_X+O_{v,\eps}(1)$. Dividing by $\log X$ and taking the
+limsup gives at most $24\eps$ for every $\eps>0$. As $\sum_{v\mid p}e_v f_v=n_F$, small places cost
+$o_Y(X\log X)$ per surviving row.
+
+\subsection{Supersingular incidences}
+Fix a supersingular $v\in\mathcal V$ with geometric target $e$.
+For each maximal lattice $L$ above fix a source curve over
+$\overline\Q$ with good model after extension and reduction $e_L$.
+For $p\nmid f$, represent each contributing root by one $L'\subset L$
+as in \eqref{size}. Locally the quotient is
+$\OO_{K,q}/(\Z_q+f\OO_{K,q})\simeq\Z_q/f\Z_q$ by local
+principality, so dualizing gives a cyclic degree $f$ quotient
+from the fixed source. Its kernel consists of algebraic torsion.
+Distinct roots for fixed $L,f$ require distinct kernels in
+characteristic zero. These remain distinct by finite \'etale
+specialization. The reduced quotients are isomorphic to $e$.
+Choose one target identification for each. A homomorphism
+determines its kernel, so the resulting maps are distinct.
+We count actual homomorphisms without quotienting by source or
+target automorphisms. Degrees separate different $f$ and we take
+a disjoint union over $L$, even if reductions coincide. Hence
+\begin{equation}\label{Q8}
+ \sum_{f\in\mathcal B,\ p\nmid f}m_v(f)
+ \le\sum_L\#\{u\in\Hom(e_L,e):\deg u\le2X\}.
 \end{equation}
-In particular one could multiply conductors by fixed powers of
-small supersingular primes to use \eqref{shell}. Allowing this
-multiplier to grow would enlarge the upper bound in \eqref{size}.
-We keep it equal to one and use dispersal at fixed primes.
+
+\begin{lemma}\label{lattice}
+For supersingular curves the degree lattice has successive minima
+$\mu_i$ in the length $\sqrt{\deg}$ satisfying
+\begin{equation}\label{Q9}
+ \mu_1\ge1,\quad\mu_1\mu_2\ge1,\quad
+ \mu_1\mu_2\mu_3\ge\sqrt{p/8},\quad\prod_{i=1}^4\mu_i\ge p/4.
+\end{equation}
+Consequently, uniformly in the place,
+\begin{equation}\label{Q10}
+ \sum_{f\in\mathcal B,\ p\nmid f}m_v(f)\ll_K X+X^2/p
+ \qquad(v\in\mathcal V\text{ supersingular}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the batch lattice framework of \cite[Proposition 3.10]{DFW}
+with a differential proof of the determinant bounds.
+Only isogenous sources contribute on the left. Composing with
+a fixed reverse isogeny embeds the Hom group as a finite-index
+sublattice of a maximal order (the image contains the degree
+multiple), with $Q=\deg$ a scaled positive reduced norm of rank four.
+In tangent bases let $a(u),b(u)$ represent $du,d\hat u$.
+Both are additive and $\hat u u=[Q(u)]$ gives $Q(u)=a(u)b(u)$
+modulo $p$. The integral polarization matrix thus reduces to
+$(a_i b_j+a_j b_i)$ of rank at most two. Smith form gives
+divisibility of the determinants in ranks three and four by
+$p,p^2$ respectively. For independent vectors Hadamard bounds
+the positive determinant by $2^r\prod_{i\le r}Q(u_i)$,
+giving \eqref{Q9} by integrality and successive minimization.
+
+Choose shortest independent vectors greedily and orthonormal
+coordinates adapted to their flag. Cut the enclosing cube of
+radius $\sqrt U$ into boxes of side at most $\mu_i/3$ in direction
+$i$. Two lattice points in one box with last differing coordinate
+$j$ would differ outside the preceding span by length at most
+$\sqrt j\,\mu_j/3<\mu_j$. Thus the count is
+\[
+ \ll\prod_i(1+\sqrt U/\mu_i)
+ \ll1+\sqrt U+U+U^{3/2}/\sqrt p+U^2/p.
+\]
+Use $U=2X$ in \eqref{Q8} and $2X^{3/2}/\sqrt p\le X+X^2/p$.
+\end{proof}
+
+For $p\mid f$ put $k=v_p(f)\ge1$. Here $p$ is inert since a
+supersingular collision excludes splitting and $p>Y$ excludes ramification and $\delta_e=1$ since $\bar J\ne0,1728$. The Katz center $\xi_e$ and $J$
+lie in a common unramified integer ring with equal residues.
+Thus $v_p(J-\xi_e)\ge1$, and \eqref{katz} gives
+$v_p(j-J)=p^{-k}p/(p+1)\le1/p$ for roots in the disc.
+There are at most $2X/p$ multiples, so the total weighted cost is
+\begin{equation}\label{Q11}
+ \ll_{F,K}X^2\sum_{m>Y}\frac{\log m}{m^2}
+ \ll_{F,K}X^2\frac{\log(2Y)}Y=o_Y(X^2\log X).
+\end{equation}
+
+\subsection{Underlying rational primes}
+\begin{lemma}\label{sparse}
+Let $S$ be the rational primes below at least one good supersingular
+place of $E/F$. For $0<\eps<1/3$,
+\begin{equation}\label{F1}
+ A_S(T)=\#\{p\le T:p\in S\}\ll_{E,F,\eps}
+ T/(\log T)^{1+1/3-\eps}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a finite Galois closure $L/\Q$ of $F$ and fix a prime $\ell$.
+Discard finitely many primes including $\ell$, ramified primes,
+those where distinct conjugates of $J$ coincide or fail to be
+integral, and those where $J$ reduces to $0,1728$. Fix a model
+$A/\Q(J)$ of invariant $J$, for instance $y^2=x^3+3tx+2t$,
+$t=J/(1728-J)$, also excluding bad primes of all conjugates.
+
+For a witness $v$ choose $w$ above it in $L$ and let $\tau$ be
+arithmetic Frobenius at $w/p$. On a geometric supersingular curve
+$[p]$ is purely inseparable of degree $p^2$, hence factors through
+the second relative Frobenius followed by an isomorphism. Thus
+$\bar J^{p^2}=\bar J$, forcing $\tau^2J=J$ by our exclusions.
+This bounds the orbit of $J$ even when $f_v>2$.
+Fix one of the finitely many possible $\tau$ and put
+\[
+ B=L^{\langle\tau\rangle},\qquad
+ B'=\begin{cases}B&\tau J=J,\\
+ L^{\langle\tau^2\rangle}&\tau J\ne J.\end{cases}
+\]
+Then $J\in B'$ and $r=[B':B]\in\{1,2\}$. The decomposition group
+is $\langle\tau\rangle$, so $u=w|_B$ has norm $p$ and
+$u'=w|_{B'}$ has norm $p^r$, inert over $u$ when $r=2$.
+The reduction of $A$ over $\F_{p^r}$ is supersingular.
+Over $\F_{p^2}$ its Frobenius equals $\pm[p]$ by the factorization
+above and the exclusion of extra automorphisms.
+
+Write $\Gamma_M=\operatorname{Gal}(\overline\Q/M)$,
+$P=\operatorname{PGL}_2(\Q_\ell)$. The projective Tate
+representation $\rho:\Gamma_{B'}\to P$ has open image by
+Serre's open image theorem \cite[Section 4, Theorem 3]{Serre72},
+see also \cite[Theorem 1.1]{Lombardo}. For $r=1$ take
+$G=\rho(\Gamma_B)$ and $C=\{g\in G:g^2=1\}$, containing the
+image of Frobenius at $u$.
+
+For $r=2$ choose coset representatives $t_1=1,t_2$ and write
+$gt_i=t_{\sigma_g(i)}h_i(g)$. Define
+\[
+ \Psi:\Gamma_B\longrightarrow(P\times P)\rtimes S_2
+\]
+by taking block $i$ to $\sigma_g(i)$ via $\rho(h_i(g))$.
+The identity $h_i(gg')=h_{\sigma_{g'}(i)}(g)h_i(g')$ gives a
+continuous representation. Take $G=\operatorname{im}\Psi$ and
+$C=\{g\in G:\sigma_g=(12),\ g^2=1\}$. A Frobenius $\gamma$
+at $u$ exchanges blocks and $\gamma^2$ is Frobenius at $u'$.
+The first block of the square is $\rho(\gamma^2)=1$ and the other
+is conjugate to it since $ab=a(ba)a^{-1}$. Thus $\Psi(\gamma)\in C$.
+
+In both cases $G$ is compact $\ell$-adic analytic, $C$ closed and
+conjugation stable. The extension cut out by the kernel is
+unramified outside finitely many places since inertia away from
+ramification, $\ell$ and conjugate bad places fixes the blocks
+and acts trivially on each. Write $\mathfrak s=\mathfrak{sl}_2(\Q_\ell)$.
+For $r=1$, $\Lie G=\mathfrak s$. For $r=2$ the open subgroup
+preserving blocks projects to open images in both factors, so
+$\mathfrak g=\Lie G\subset\mathfrak s\oplus\mathfrak s$ projects
+onto each. Its intersection with the first factor is an ideal
+there, hence either the full factor, yielding the direct sum,
+or zero, yielding the graph of an isomorphism. Thus $n=\dim G$
+is three or six, allowing isogenous conjugates.
+
+For $g\in C$ in a small $\operatorname{Ad}(g)$-stable logarithm chart,
+\begin{equation}\label{F2}
+ (g\exp Z)^2=1\iff\exp(\operatorname{Ad}(g)Z)=\exp(-Z)
+ \iff(\operatorname{Ad}(g)+1)Z=0 .
+\end{equation}
+For $n=3$ the negative eigenspace has dimension at most two
+since $-I$ cannot preserve a nonzero Lie bracket. For $n=6$ the
+involution exchanges factors by mutually inverse maps, so the
+negative eigenspace has dimension three. A finite cover gives
+dimension bounds $a=2,3$ respectively. Serre
+\cite[Theorem 10(i)]{Serre81} applied over $B$ therefore gives
+a logarithmic saving $(n-a)/n-\eps\ge1/3-\eps$ over $T/\log T$.
+Summing over $\tau$ proves \eqref{F1}, since distinct rational
+primes give distinct places of norm $p$ for each fixed $\tau$.
+\end{proof}
+Partial summation with $\eps=1/12$ gives
+\begin{equation}\label{F3}
+ L_S(Y):=\sum_{p>Y,\ p\in S}1/p
+ \le\int_Y^\infty A_S(t)t^{-2}\,dt\ll_{E,F}(\log Y)^{-1/4}.
+\end{equation}
+\begin{remark}
+Over $\Q$ one can instead use Elkies \cite[Theorem B]{Elk91},
+$A_S(T)\ll_E T^{3/4}$, giving $L_S(Y)\ll_E Y^{-1/4}$.
+\end{remark}
+
+\subsection{Route A}
+\begin{proof}[Proof of Theorem~\ref{A}]
+If $M\le X/4$, at least $X/4$ rows survive for large $X$ and
+fixed $Y$. By \eqref{F5} their total is at least
+$L_F X^2\log X/4$. Apart from small places and \eqref{Q11},
+whose combined cost is $o_Y(X^2\log X)$, the upper bound from
+\eqref{Q10} and deletion is
+\begin{equation}\label{F6}
+ \ll_K \log X\sum_{v\in\mathcal V^{\ssup}}e_v f_v(X+X^2/p)
+ \ll_{F,K}\log X\,(MX+X^2 L_S(Y)).
+\end{equation}
+Here $\mathcal V^{\ssup}$ denotes the supersingular members.
+Use \eqref{F3} to fix $Y$ making the tail cost less than
+$L_F X^2\log X/16$, then take $X$ large enough for the same
+bound on the little-oh terms. Hence $M\gg_{E,F,K} X$ in either
+case. For every sufficiently large $x$ take
+$X=\lfloor\log x/(2C_F\log\log x)\rfloor$.
+All $M$ places have norm at most $\exp(C_F X\log X)\le x$.
+\end{proof}
 
 \subsection{Brandt matrices uniformly in the characteristic}
-Suppose $p$ is nonsplit. On geometric supersingular classes let
+\begin{lemma}\label{sharedBrandt}
+For $p$ nonsplit the reduction frequencies satisfy the prime
+and composite estimates \eqref{prime} and \eqref{composite}
+below, uniformly in the characteristic.
+\end{lemma}
+\begin{proof} On geometric supersingular classes let
 $B(m)_{e,e'}$ count subgroups of order $m$ with quotient $e'$,
 for $(m,p)=1$. This includes noncyclic subgroups. The row sum is
 $\sigma_1(m)$ by the index $m$ lattice count. Write
@@ -716,117 +938,34 @@ Consequently
 \begin{equation}\label{composite}
  |(u_f)_e-s_e|\ll_\eps b^{-1/2+\eps},\qquad b=f/p^{v_p(f)} .
 \end{equation}
-
-\subsection{Shared primes and deletion of conductors}
-Take a batch of distinct $f\in[X,CX]$ with $C$ fixed.
-Call $p$ private if it divides exactly one $U_f$ in the batch,
-and shared if it divides at least two. A shared $p$ satisfies
-\begin{equation}\label{shared}
- p\le\max\{|d|,CX,|d|C^2X^2\}.
-\end{equation}
-In fact if it divides $U_f,U_g$ choose a root from each reducing
-to $J_0$. For $p\mid dfg$ the bound is immediate. Otherwise an
-ordinary disc has only one prime-to-$p$ conductor lift by
-Theorem~\ref{A} and its proof. In the inert case commuting images
-would give the same unramified quadratic maximal order locally.
-By the fixed point description in \cite{HMII} this order fixes
-a unique marked deformation (the residue differential fixes the
-embedding). Thus the images do not commute. Now \eqref{trace}
-at any positive depth gives $p\mid(s-z)/2$ and $p<|d|fg$.
-The same proof gives the bound with $CX$ replaced by $aCX$
-for $f=a\ell$ with a common multiplier $a$.
-
-Set $T=8\log\max_f N_f$. For each prime there is at most one root
-in the entire batch with $R_p(j;J_0)>T$, by \eqref{global} and
-the ultrametric inequality. For a set $P_0$ of primes delete rows
-(conductors) containing any such exceptional root for $p\in P_0$.
-This costs at most $|P_0|$ rows. For each remaining row and
-$p\in P_0$ dividing its numerator,
-\begin{equation}\label{cut}
- S_p(J_0;df^2)/h_f\le Tm_e/h_f .
-\end{equation}
-For fixed $Y$ the sum over these $p\le Y$ is $o_Y(\log X)$.
-Indeed at each such prime dispersal \cite[Theorem~B]{HMS} bounds the mean by
-$\eps T+O_{p,J_0,\eps}(1)$, using a fixed ball and then increasing
-$X$. Take the maximum of finitely many thresholds and then let
-$\eps$ decrease to zero. Sharing always refers to the original
-batch, even when a witnessing row has been deleted.
-
-\subsection{Prime conductors}
-\begin{proof}[Proof of \eqref{D1} and \eqref{D2}]
-Choose $0<\gamma$ below the upper relative density in \eqref{D1}.
-For arbitrarily large $Z$ there are at least $\gamma\pi(Z)$
-admissible primes up to $Z$. Take $C>4/\gamma$ and $X=Z/C$.
-The prime number theorem leaves $M_0\gg_\gamma X/\log X$
-admissible rows in $[X,CX]$. By \eqref{size} every row is
-nonempty and every divisor prime is at most
-$x_0=\exp(C_0 X\log X)$ for a fixed sufficiently large $C_0$.
-If at least half the rows have private primes, these give
-$M_0/2$ distinct supersingular primes at this scale.
-
-Otherwise take the more than $M_0/2$ rows having only shared
-primes and let $P_0$ be the union of their prime divisors.
-All lie below $x_1=C_1 X^2$ by \eqref{shared}. If $|P_0|\ge M_0/2$
-we already have the required count. Otherwise delete as above and
-take one surviving row $\ell$. In \eqref{sum} the $\ell$-term is
-$O(\log X/X)$ by \eqref{shell}, including the case of no such
-factor. For $p>Y$, $p\ne\ell$, combine \eqref{prime},
-\eqref{tail} and \eqref{cut}, with $T\le24\log X$ for large $X$.
-By \eqref{size},
-\begin{equation}\label{solve}
- \frac{2}{\sqrt5}\log X\le
- \underbrace{O(\log X/X)+o_Y(\log X)}_{\ell\text{ and fixed balls}}
- +C_2\log X\left(C_{E'}Y^{-1/4}+|P_0|X^{-1/2}\right).
-\end{equation}
-First fix $Y$ with $C_2 C_{E'}Y^{-1/4}<1/(2\sqrt5)$.
-Next make only the two underbraced terms together smaller than
-$(\log X)/(2\sqrt5)$. Solving for the remaining term gives
-$|P_0|\gg\sqrt X$. At $x_1$ this is a lower bound of order $x_1^{1/4}$, which exceeds the
-required logarithmic count. At $x_0$ we have
-$X/\log X\asymp\log x_0/(\log\log x_0)^2$. At least one case
-occurs infinitely often. Subtracting the fixed bad primes proves
-\eqref{D1}.
-
-For \eqref{D2} take all primes in $[X,2X]$ for every large $X$.
-The private case works for the total count. In the other case
-an ordinary prime occurs in at most two rows since among three
-conductors at least two are prime to it. If more than $M_0/4$
-fully shared rows have an ordinary factor we obtain at least
-$M_0/8$ primes. Otherwise more than $M_0/4$ fully shared rows
-have only supersingular factors. Apply the same deletion and
-\eqref{solve} with threshold $M_0/4$. In all cases there are
-$\gg\sqrt X$ primes by $x_0$. Taking $X=c\log x/\log\log x$
-with $c>0$ sufficiently small gives $x_0\le x$, proving \eqref{D2}.
 \end{proof}
 
-\subsection{Integer conductors}
-\begin{proof}[Proof of \eqref{D3}]
-Use the $\gg X$ integers from the end of the archimedean estimate.
-The private case gives $\gg X$ primes by $x_0$. In the other case
-form $P_0$ as before. Either its size is at least half the row count
-or a fully shared row $f$ survives. Fix $Y\ge5$ covering the prime
-divisors of $J_0(J_0-1728)$. Above $Y$ we have $\delta_e=1$
-in the disc under consideration.
+\subsection{Prime conductors}
+\begin{proof}[Proof of Proposition~\ref{density}]
+Choose $\eta>0$ below the upper relative density and an integer
+$C>4/\eta$. Infinitely often at least $\eta\pi(Z)$ primes up to
+$Z$ qualify. By the prime number theorem at least half that many
+remain in $[Z/C,Z]$. Cover by boundedly many dyadic intervals.
+Along an unbounded sequence we obtain $R\gg X/\log X$ qualifying
+prime rows in $[X,2X)$, each with $s(\ell)\le2$.
 
-For $p\mid f$, use \eqref{shell} in the supersingular case.
-In the ordinary case the unit derivative lifts the marked parameter
-of $J_0$ to an unramified ring, so $q(J_0)\in1+pW$. The CM
-parameter has exact order $p^k$, $k=v_p(f)$, and the difference
-has valuation $1/\varphi(p^k)<1$. The total cost for these primes
-is $O(\sum_{p\mid f}\log p/(p-1))=o(\log X)$ by splitting at
-$\sqrt{\log X}$ and using $\sum_{p\mid f}\log p\le\log f$ above it.
-
-For $p\nmid f$ an ordinary disc contains at most one root, giving
-at most $T|P_0|/h_f$ in total. At supersingular primes use
-\eqref{composite} with $\eps=1/6$, \eqref{tail} and \eqref{cut}.
-After division by $\log X$, \eqref{size} forces
+Use just these rows over $\Q$ with $Y\ge Y_0$ and redefine
+$\mathcal V,M$ accordingly. All large places are supersingular.
+If $M<R/4$, at least $R/2$ rows survive for large $X$, giving
+$\gg RX\log X$ by \eqref{F5}. Small places cost $o_Y(RX\log X)$
+and $p=\ell$ costs $O(R\log X)$ by the Katz estimate.
+For $Y<p\le X^{1/4}$ use Lemma~\ref{sharedBrandt}, \eqref{prime}, with $a=1$ to obtain
+$m_p(\ell)/h_\ell\ll1/p+X^{-1/2}$. After deletion these places
+cost $\ll RX\log X\,(L_S(Y)+X^{-1/4})$.
+For $p>X^{1/4}$, $p\ne\ell$, \eqref{Q10} gives at most
 \[
- 1\ll_{E,d} o_Y(1)+|P_0|\log\log X/X+Y^{-1/4}+|P_0|X^{-1/3}.
+ \ll\log X\,(MX+X^2 L_S(X^{1/4})).
 \]
-Choosing $Y$ and then $X$ large gives $|P_0|\gg X^{1/3}$ at
-$x_1$. This suffices along that subsequence, while at $x_0$ the
-private case gives $X\asymp\log x_0/\log\log x_0$. The change
-of scale explains the quantifier in \eqref{D3}.
+By Elkies the last term divided by $RX\log X$ is
+$O(X^{-1/16}\log X)$. Fixing $Y$ large and then increasing $X$
+forces $M\gg R$, also immediate if $M\ge R/4$.
+Take $x=\exp(C_F X\log X)$ in \eqref{F5} and use
+$X/\log X\asymp\log x/(\log\log x)^2$.
 \end{proof}
 
 \section{A truncated orbit average}\label{average}
@@ -867,7 +1006,7 @@ By \eqref{same},
 \begin{equation}\label{crude}
  B_p(D,z)\le6(m_e-1)\log N/h .
 \end{equation}
-In the supersingular case \eqref{composite} thus gives
+In the supersingular case Lemma~\ref{sharedBrandt}, \eqref{composite}, gives
 $O_\eps((1/p+b^{-1/2+\eps})\log N)$. The purpose of varying the
 depth below is to remove $\log N$ from the first term.
 
@@ -881,6 +1020,13 @@ For $k\ge1$, \eqref{class} gives $h(D)\ge h_0\varphi(p^k)/3$,
 proving \eqref{derivative} here.
 
 \subsection{From depth to a quaternionic line}
+\begin{lemma}[Congruence lines and initial mass]\label{collision}
+If $p$ is nonsplit and $p\nmid f$, a collision at depth $2\delta_e r$ in
+valuation forces the marked congruence \eqref{line}. At fundamental
+discriminant the disc frequencies and the masses on the orbits
+of lines satisfy \eqref{initial} and \eqref{fundstate}.
+\end{lemma}
+\begin{proof}
 Through Section~\ref{ranges} assume $p\nmid f$ and $p$ nonsplit.
 Write $R_e=\End(e)$, $R_{e,p}=R_e\otimes\Z_p$, the maximal order
 of the local division algebra. Its valuation satisfies
@@ -1048,8 +1194,15 @@ Consequently
 \end{equation}
 We have imposed squarefreeness only on $n$. Extension to $nf^2$
 requires a separate argument.
+\end{proof}
 
 \subsection{Hecke transport with the line retained}
+\begin{lemma}[Hecke transfer and truncation]\label{transport}
+If $p$ is nonsplit and $p\nmid f$, each line orbit of Lemma~\ref{collision}
+satisfies \eqref{transfer}. In particular \eqref{derivative} holds
+at level zero for arbitrary prime-to-$p$ conductor.
+\end{lemma}
+\begin{proof}
 Fix $e_0$, $R=\End(e_0)$ and $B=R\otimes\Q=B_{p,\infty}$.
 Hats on rings denote finite adelic completion. Fix an orbit and
 a standard line $l_0$. We prove the identification
@@ -1258,8 +1411,10 @@ and the length bound \eqref{same}. The tail is
 
 Now suppose $p>N^{\theta/10}$. We need only consider $m_e>1$.
 If ramified, $p\mid d$. If inert, the same fixed point argument
-as for \eqref{shared} forces two distinct roots in this disc
-to have noncommuting images, so \eqref{trace} gives $p<N$.
+as in Lemma~\ref{collision} shows that commuting images would
+give the same local unramified quadratic maximal order and hence
+the same marked lift. Thus the images do not commute and
+\eqref{trace} at positive depth gives $p<N$.
 We can thus assume $p\le N$. We claim
 \begin{equation}\label{slicing}
  m_e/h\ll_\eps N^\eps(p^{-1/3}+N^{-1/2}).
@@ -1279,12 +1434,11 @@ is $O(p)$ since the plane Gram determinant is a positive multiple
 of $1/4$.
 
 Each layer gives an integral equation
-$Ax^2+Bxy+Cy^2+Dx+Ey+F=0$ with coefficients $N^{O(1)}$
-(using $D$ locally as a coefficient), $A>0$, $H=4AC-B^2>0$.
+$Ax^2+Bxy+Cy^2+ux+vy+w=0$ with coefficients $N^{O(1)}$, $A>0$, $H=4AC-B^2>0$.
 Completing squares gives
 \[
- (Hy+2AE-BD)^2+H(2Ax+By+D)^2
- =(2AE-BD)^2+H(D^2-4AF).
+ (Hy+2Av-Bu)^2+H(2Ax+By+u)^2
+ =(2Av-Bu)^2+H(u^2-4Aw).
 \]
 The affine change is injective. A negative right side gives no
 solutions and zero at most one. For a positive value $m$ each
@@ -1296,8 +1450,15 @@ $h\gg_\eps N^{1/2-\eps}$ from Siegel and \eqref{class}, and
 renaming the loss, proves \eqref{slicing}. Take $\eps=1/3000000$.
 The exponent $-1/600000+1/3000000$ is below $-10^{-6}$, so
 \eqref{crude} finishes the proof for $p\nmid f$.
+\end{proof}
 
 \subsection{High conductor and the horizontal cofactor}
+\begin{lemma}[Positive-level cyclic descent]\label{positive}
+For nonsplit $p$ and $k=v_p(f)\ge1$, the unique cyclic ascent
+to conductor $b=f/p^k$ has signed leading coefficient valuation
+\eqref{signed} and gives the descent inequality \eqref{descend}.
+\end{lemma}
+\begin{proof}
 Now $p$ is nonsplit and $k\ge1$. Let $\J_s$ be the root set for
 $D_0p^{2s}$, $z\in\J_k$, $m=p^k$, $w_0=w_{d,b}$. By \eqref{class},
 \begin{equation}\label{degree}
@@ -1378,9 +1539,10 @@ the derivative up to sign. For any other branch the endpoint is
 at positive level $2j$. In a common disc \eqref{katz} gives
 exactly $\delta_e\lambda_{2j}$ for the difference valuation since
 the zero-level depth is strictly larger. Different discs contribute
-zero. Thus the double sum is at most
+zero. The double sum is at most $12h_0/p$ since
 \begin{equation}\label{reversebound}
- 12h_0\sum_{j=1}^k c_jp^{-2j}\le12h_0/(p-1).
+ \sum_{j=1}^k c_jp^{-2j}
+ =\sum_{j=1}^{k-1}(p^{-j}-p^{-j-1})+p^{-k}=1/p.
 \end{equation}
 
 \subsection{The signed contribution of the leading coefficient}
@@ -1459,10 +1621,54 @@ $\tfrac32v_p(1728)-v_p(27)$ and $\tfrac43v_p(1728)-v_p(4)$,
 bounded and supported at two and three. Thus
 $v_p(A_z)\log p\le w_0 k\log p+O(\log(2N_0))$.
 Combining \eqref{degree}, \eqref{leading}, \eqref{reverse} and
-\eqref{reversebound} proves \eqref{descend}. Siegel's bound gives
+\eqref{reversebound} proves \eqref{descend}.
+\end{proof}
+\begin{proof}[Conclusion of Theorem~\ref{E}]
+Siegel's bound gives
 $\log(2N_0)/h_0\ll1$. Since $kp^{-k}\ll1/p$ and
-$p^{-k}N_0^{-\kappa}\le N^{-\kappa}$, the level-zero result
-proves \eqref{derivative} and completes Theorem~\ref{E}.
+$p^{-k}N_0^{-\kappa}\le N^{-\kappa}$, Lemma~\ref{transport}
+and Lemma~\ref{positive} prove \eqref{derivative} at every
+supersingular level. The ordinary case was proved above.
+\end{proof}
+
+\subsection{Exceptional class polynomial values}
+\begin{corollary}[Iterated-logarithm bound]\label{iterated}
+For fixed $c>0$, uniformly in $p$ and $\alpha\in\C_p$, for $X\ge3$,
+\begin{equation}\label{E2}
+ \#\{D<0:|D|\le X,\ |H_D(\alpha)|_p<\exp(-c h(D)\log|D|)\}
+ \ll_c 1+\log^* X .
+\end{equation}
+Here $D$ ranges over order discriminants and $\log^* X$ counts
+iterations of the natural logarithm until the value is at most one.
+\end{corollary}
+\begin{proof}
+A nonintegral center has no exceptions. Otherwise keep $p,\alpha$
+fixed in the count and choose a nearest root $z_D$. By
+\eqref{integral} the other terms sum to at most $C_E^{\rm av}h$
+for an absolute constant from Theorem~\ref{E}. Thus an exception
+with $\log N\ge2C_E^{\rm av}/c$ gives
+$R_p(z_D;\alpha)>(c/2)h\log N$, also true when $z_D=\alpha$.
+By Siegel \cite{Siegel} and \eqref{class},
+$h\gg_\eps N^{1/2-\eps}$ since
+$f\prod_{q\mid f}(1-1/q)\gg_\eps f^{1-2\eps}$.
+Taking $\eps=1/12$ gives $h\ge N^{1/3}$ eventually.
+For consecutive sufficiently large exceptions put $t_i=\log N_i$,
+$t_1<t_2$. By ultrametricity and \eqref{global},
+\[
+ (c/2)e^{t_1/3}t_1<4(t_1+t_2).
+\]
+Hence $t_2/8>\exp(t_1/8)$ eventually. Each step increases
+$\log^*(t_i/8)$ by at least one. Restoring the bounded initial
+range proves \eqref{E2}, with ineffective constants.
+\end{proof}
+\begin{remark}
+The threshold $\exp(-Ch)$ also works for fixed $C>C_E^{\rm av}$,
+with constant depending on $C$. The depth now exceeds
+$(C-C_E^{\rm av})h$, still giving the same exponential recursion.
+For $c>6$, \eqref{E2} follows independently of Theorem~\ref{E}
+since nearest-root comparison and \eqref{same} bound each remaining
+term by $6\log N$, leaving depth greater than $(c-6)h\log N$.
+\end{remark}
 
 \subsection{The remaining closest root}
 For a nonintegral center all terms are negative. For a locally
@@ -1480,16 +1686,66 @@ $z\in\Q_p(\alpha)$, with the same $\mu=\mu(\alpha)$ for all $p$ and $D$:
 \]
 Indeed the summands are nonnegative at integral places, and
 \eqref{integral} bounds the rest uniformly. This single locally
-rational closest root remains open. The sparsity in Theorem~\ref{C}
-does not control its size. The proof of Theorem~\ref{D} avoids
+rational closest root remains open. The sparsity in Theorem~\ref{D}
+does not control its size. The first proof of Theorem~\ref{A} avoids
 it by deleting conductors and uses no varying-level estimate.
 
 \appendix
-\section{An alternative archimedean estimate for batches}\label{alternative}
-We give a direct proof of the lower bound in \eqref{size} for a
-batch $f\asymp X$ with fixed $d$, allowing one row to be discarded
-before defining private primes. This avoids the height bound,
-archimedean dispersal and elliptic logarithms in that application.
+\section{Route B and an alternative height estimate}\label{alternative}
+\subsection{Qualitative sparsity and the truncated average}
+\begin{proof}[Second proof of Theorem~\ref{A}]
+Use the fields and groups from Lemma~\ref{sparse}.
+By \eqref{F2} the closed set $C$ has Haar measure zero. Choose
+decreasing open normal subgroups $U_i$ with trivial intersection.
+The conjugation-stable sets $CU_i$ decrease to $C$. Finite
+Chebotarev \cite[Section 2.1, Theorem 1]{Serre81} in $G/U_i$
+bounds the upper density relative to $\operatorname{Li}(T)$ by
+the normalized volume of $CU_i$. Let $i$ tend to infinity after
+$T$, then sum over $\tau$, counting witnesses of norm $p$. This gives
+\begin{equation}\label{F7}
+ A_S(T)=o(T/\log T).
+\end{equation}
+We use only \eqref{F7} for the underlying rational primes.
+Keep \eqref{sum}, \eqref{F5} and the same batch deletion.
+Set $\beta=\kappa=10^{-6}$. For supersingular places above
+$Y<p\le X^\beta$, including $p\mid f$, the closest root on a
+surviving row costs at most $T_X$. By \eqref{integral} and
+Theorem~\ref{E} the whole row at this place costs
+\[
+ S_v(f)\le T_X+O\bigl(h_f((\log p)/p+N_f^{-\kappa}\log(2N_f))\bigr).
+\]
+Summing with local weights and dividing by $X^2\log X$ gives
+\begin{equation}\label{F8}
+ \ll X^{\beta-1}+\frac1{\log X}
+ \sum_{p\le X^\beta,\ p\in S}\frac{\log p}{p}
+ +X^{\beta-2\kappa}=o(1).
+\end{equation}
+Indeed $A_S(t)\le\eps t/\log t$ eventually, so partial summation
+bounds the sum to $Z$ by $O_\eps(1)+\eps(1+\log Z)$.
+The two decays in \eqref{derivative} give the last two terms
+of \eqref{F8} separately.
+
+Above $X^\beta$ use \eqref{Q11} for $p\mid f$. For the other
+rows in \eqref{Q10}, absorb $X^2/p$ into $X$ when $p>X$.
+For the intermediate range
+\[
+ \sum_{X^\beta<p\le X,\ p\in S}1/p
+ \le A_S(X)/X+\int_{X^\beta}^X A_S(t)t^{-2}\,dt
+ \le o(1)+\eps\log(1/\beta).
+\]
+Letting $\eps$ decrease to zero gives $o(1)$. Thus in place of
+\eqref{F6} the total including small places is
+$o_Y(X^2\log X)+O_{E,F,K}(MX\log X)$.
+If $M\le X/4$, the surviving lower bound $L_F X^2\log X/4$
+forces $M\gg X$. Otherwise this already holds. The same choice
+$X=\lfloor\log x/(2C_F\log\log x)\rfloor$ proves the claim.
+\end{proof}
+
+\subsection{An optional batch lower bound}
+We now prove the lower bound in \eqref{size} directly for each
+fixed $J_0=\sigma J$ in a batch $f\asymp X$, allowing one deletion
+per embedding before forming $\mathcal V$. This avoids the height
+bound, archimedean dispersal and elliptic logarithms.
 
 \subsection{Primitive ideal counts}
 Let $A_f(a)$ count integral invertible $\OO_{df^2}$-ideals of index
@@ -1595,11 +1851,11 @@ root of the batch lies within $X^{-3}$ of $J_0$. Discard its row
 if present. On each remaining row the inner ball costs at most
 $3\log X$ per root, hence $o(\log f)$ on average, and the outside
 costs at most $\tfrac14\log f$ on average. This proves the required
-batch lower bound. Losing one row before any incidence count
-preserves all three orders of magnitude.
+batch lower bound. Losing at most $n_F$ rows preserves the
+estimates for both integer and prime conductors.
 
 \section{Independent computational checks}\label{checks}
-All three programs in \texttt{scripts/} use only the Python
+All four supplementary verification scripts in \texttt{scripts/} use only the Python
 standard library. Run each with \texttt{python -B} and assertions
 enabled. These finite checks illustrate the normalizations and
 possible failures of stronger statements. The proofs do not rely
@@ -1656,10 +1912,10 @@ has $T_2$-eigenvalue $-3$, outside the cuspidal bound.
 These examples have one underlying supersingular class.
 
 Finally take $E':y^2=(x+1)(x^2-2)$ with $J_0=10976$ and its
-twist $E$ by 93. For $d=-7$, $1\le f\le6$, 31 is the only shared prime.
-All six rows have private factors, and 19 of 20 primes remain
+twist $E$ by 93. For $d=-7$, $1\le f\le6$, 31 is the only prime dividing multiple rows.
+All six rows have factors unique to their row, and 19 of 20 primes remain
 at good places of $E$. The program checks factorizations with
-primality certificates and the sublattice counts. No actual row
+primality certificates and the sublattice counts. Under the deep-root rule alone no actual row
 is deleted. With the auxiliary local center $16581375+31^{30}$
 exactly row two is deleted. Empty prime sets and deletion of the
 last row are tested separately.
@@ -1676,8 +1932,32 @@ $v_{31}(U_f)$ & 0 & 1 & 2 & 1 & 2 & 2\\ \hline
 The curve $E'$ has discriminant 128. At three and five its traces
 are $-2$ and $2$, giving distinct ordinary Frobenius fields
 $\Q(\sqrt{-2})$ and $\Q(i)$. This excludes CM. The two odd
-bad primes of the twist are three and 31, both of type $I_0^*$.
+bad primes of the twist are three and 31, both of type $I_0^*$ by Tate's algorithm \cite{Tate}.
 Thus the example also tests the finite loss on returning to $E$.
+
+\subsection{Number-field and local checks}
+Our fourth script, \texttt{verify\_v2\_upgrades.py},
+tests 320 exact sums in \eqref{reversebound}, 35 half-open conductor
+windows and rational divisor estimates. For
+$F=\Q(i,\sqrt[3]{3})$ at 43 the irreducible quadratic and cubic
+give residue degree six. In the model of Lemma~\ref{sparse} with
+$t=30+3i$ the reduced invariant is $12+i$. Counting over
+$\F_{43^2}$ gives trace $-86$, hence trace $-2\cdot43^3$ over
+the original residue field. Varying the nonzero coefficient at
+$j=0$ over $\F_{25}$ gives traces $\{\pm5,\pm10\}$, and at
+$j=1728$ over $\F_{49}$ gives $\{0,\pm14\}$.
+
+For $d=-35$, $H_d(1728)\equiv0\bmod19$ and 2 is inert.
+The three order-two kernels upstairs give distinct conductor-two
+quotients since each has a unique ascending kernel and the source
+has only scalar automorphisms. On the reduced source $y^2=x^3-x$,
+the kernels at $x=0,1,-1$ give invariants $18,7,7$ modulo 19.
+The automorphism $(x,y)\mapsto(-x,iy)$ exchanges the last two.
+Both maps must be retained in \eqref{Q8}. The target model with
+$t=-7/8$ has traces $1,-3,0$ at $5,11,19$ respectively.
+Finally $(2+i)/(2-i)$ in $\Q(i)$ has field norm one and numerator
+ideal norm five. The script also checks coprimality after clearing
+denominators in three monic polynomials.
 
 \begin{thebibliography}{99}
 \bibitem{BHK}
@@ -1692,6 +1972,12 @@ second ed., Wiley, 2013.
 \bibitem{Deligne}
 P. Deligne, \emph{La conjecture de Weil. I},
 Publ. Math. IHES \textbf{43} (1974), 273--307.
+
+\bibitem{DFW}
+Chantal David, Yu Fu and Tian Wang,
+\emph{Lower bound for primes of isogenous reduction of elliptic curves},
+\href{https://arxiv.org/abs/2612.09208v1}{arXiv:2612.09208v1}
+(December 5, 2026).
 
 \bibitem{Deuring}
 M. Deuring, \emph{Die Typen der Multiplikatorenringe elliptischer
@@ -1758,6 +2044,12 @@ in Math. \textbf{868}, Springer, 1981, 138--202.
 N. M. Katz and B. Mazur, \emph{Arithmetic Moduli of Elliptic Curves},
 Ann. of Math. Stud. \textbf{108}, Princeton Univ. Press, 1985.
 
+\bibitem{Lombardo}
+D. Lombardo, \emph{Bounds for Serre's open image theorem for
+elliptic curves over number fields}, Algebra Number Theory
+\textbf{9} (2015), no.~10,
+\href{https://arxiv.org/abs/1403.3813}{arXiv:1403.3813}.
+
 \bibitem{Martin}
 K. Martin, \emph{The basis problem revisited},
 \href{https://arxiv.org/abs/1804.04234}{arXiv:1804.04234} (2018),
@@ -1770,6 +2062,14 @@ Research Studies in Mathematics \textbf{5}, Oxford Univ. Press, 1970.
 \bibitem{Ram}
 S. Ramanujan, \emph{On certain arithmetical functions},
 Trans. Cambridge Philos. Soc. \textbf{22} (1916), 159--184.
+
+\bibitem{Serre72}
+J.-P. Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre
+fini des courbes elliptiques}, Invent. Math. \textbf{15} (1972), 259--331.
+
+\bibitem{Serre81}
+J.-P. Serre, \emph{Quelques applications du th\'eor\`eme de
+densit\'e de Chebotarev}, Publ. Math. IHES \textbf{54} (1981), 123--201.
 
 \bibitem{Siegel}
 C. L. Siegel, \emph{\"Uber die Classenzahl quadratischer

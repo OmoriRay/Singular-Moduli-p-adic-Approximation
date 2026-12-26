@@ -662,7 +662,7 @@ def marked(R, r, d, lines):
         degree = f*prod(1-F(chi(d, t), t) for t in primes if f % t == 0)
         output = [x/degree for x in mu]
         assert output == counts(f), (p, r, d, f)
-        # Test the output-character projection in (3.13), with a rational
+        # Test the output-character projection in the Hecke transfer lemma, with a rational
         # upper bound for the divisor sum of the cuspidal norms.
         coefficients = [dot(output, v) for v in chars.values()]
         assert all(abs(c) <= 1 for c in coefficients)
@@ -802,7 +802,7 @@ def check_batch():
         # and lambda^2 <= 2f. Hence 210 suffices for this particular lattice.
         assert log(U) <= 210*f*s
         ratios.append(log(U)/(f*log(2*f)*sigma))
-        print(f"f={f} h={degree} U={U} factors={factors} (2.2) upper-bound ratio={ratios[-1]:.5f}")
+        print(f"f={f} h={degree} U={U} factors={factors} sublattice upper-bound ratio={ratios[-1]:.5f}")
     union = set.union(*supports.values())
     shared = {p: [f for f in hs if p in supports[f]] for p in union}
     shared = {p: rows for p, rows in shared.items() if len(rows) > 1}
@@ -831,7 +831,7 @@ def check_batch():
     # Explicit fixed ell, increasing thickness a < ell in the height majorant.
     ell = 1009
     certify_prime(ell)
-    print("ratios of (2.2) upper bounds at a*ell versus ell:",
+    print("ratios of sublattice upper bounds at a*ell versus ell:",
           [(a, round(sum(divisors(a))*log(2*a*ell)/log(2*ell), 3))
            for a in (1, 31, 31**2)])
 

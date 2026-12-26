@@ -1,4 +1,4 @@
-"""Exact local checks for (1.4)-(1.5) and (3.18)-(3.23), using only the standard library."""
+"""Exact local checks for Theorem C and the positive-level descent in Theorem E, using only the standard library."""
 
 from fractions import Fraction as F
 from itertools import combinations
@@ -59,7 +59,7 @@ def check_separation(polys):
             assert p**depth.numerator <= (d*e)**(4*depth.denominator), (d, e, p)
             assert p**depth.numerator <= (4*d*e)**(3*depth.denominator), (d, e, p)
         pairs += len(diff) - 1
-    print(f"Bounds (1.4)-(1.5) passed for {pairs} pairs")
+    print(f"Theorem C bounds passed for {pairs} pairs")
 
 
 def phi2_other_roots(j):

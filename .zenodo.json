@@ -2,14 +2,14 @@
   "title": "Uniform p-adic Separation of Singular Moduli, Truncated Orbit Averages, and Lower Bounds for Primes with Prescribed CM in Reduction",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publication_date": "2026-12-26",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
-  "description": "We prove uniform separation bounds for singular moduli and bound the sum of proximities after removing one closest root, divided by the full orbit size. For the curves and fields specified in Theorem D, two unconditional lower bounds count ordinary and supersingular reductions together. The supersingular bound assumes that the admissible prime conductors have positive upper relative density among all primes. omoriray is the sole responsible author. OpenAI and Gemini assisted with mathematical research, drafting, internal auditing and computational verification. The disclosure follows Section 1.1.",
+  "description": "For every geometrically non-CM elliptic curve over a number field and every imaginary quadratic field, we obtain an unconditional lower bound of order log x / log log x for good places of norm at most x admitting the field in the geometric endomorphism algebra of the reduction. A separate supersingular result over the rationals assumes positive upper relative density of suitable prime conductors. We prove uniform p-adic separation, a truncated orbit average and an iterated-logarithm bound for exceptional class polynomial values. omoriray is the sole responsible author. OpenAI and Gemini assisted with mathematical research, drafting, internal auditing and computational verification. The disclosure appears in Section 1.1.",
   "keywords": [
     "singular moduli",
     "p-adic approximation",
