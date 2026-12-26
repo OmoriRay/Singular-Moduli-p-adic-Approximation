@@ -37,24 +37,25 @@
 \title[Separation of singular moduli and CM reductions]{Uniform $p$-adic Separation of Singular Moduli,
 Truncated Orbit Averages, and Lower Bounds for Primes with Prescribed CM in Reduction}
 \author{omoriray}
-\date{December 26, 2026 (v2.0.0)}
+\date{December 27, 2026 (v3.0.0)}
 \subjclass[2020]{Primary 11G15, 11J61; Secondary 11F37, 11G05, 11R52}
 \keywords{Singular moduli, $p$-adic approximation, complex multiplication,
-supersingular primes, Brandt matrices, ternary quadratic forms}
+supersingular primes, Brandt matrices, ternary quadratic forms, modular $S$-units}
 \begin{document}
 \begin{abstract}
-For every geometrically non-CM elliptic curve over a number field
-and every imaginary quadratic field, we prove that at least a
-constant times $\log x/\log\log x$ good places of norm at most $x$
-admit that field in the geometric endomorphism algebra of the
-reduction, for all sufficiently large $x$. A separate supersingular
-bound over the rationals assumes positive upper relative density
-of suitable prime conductors. We prove uniform two-point $p$-adic
-separation of singular moduli, bound the orbit average after removing
-one closest root, and obtain an iterated-logarithm bound for
-exceptionally small class polynomial values. The contribution of
-a single locally rational closest root remains open for general
-non-CM algebraic centers.
+For a geometrically non-CM elliptic curve over a number field,
+at least a constant times $\log x/\log\log x$ good places of norm
+at most $x$ admit a prescribed imaginary quadratic field in the
+geometric endomorphism algebra of the reduction for all large $x$.
+A separate supersingular bound over the rationals assumes positive
+upper relative density of suitable prime conductors. Uniform $p$-adic
+separation and a truncated orbit average give an iterated-logarithm
+bound for exceptionally small class polynomial values. We deduce
+the same bound for discriminants admitting $S$-unit or almost
+$S$-unit CM values of algebraic modular functions with an interior
+zero or pole, and a moving prime threshold for numerator ideals.
+The closest-root problem remains open for general non-CM algebraic
+centers.
 \end{abstract}
 \maketitle
 
@@ -116,6 +117,15 @@ Here density uses the limsup of the counting ratio to $\pi(Z)$.
 One may fix the least positive integer cutoff giving positive
 density, so the implied constant depends only on $E,K$.
 
+The companion preprint
+\href{https://github.com/OmoriRay/Supersingular-Primes-Quadratic-Splitting}{\emph{Lower Bounds for Supersingular Primes with Prescribed Quadratic Splitting}}
+uses an independent ring-class norm and genus-field method to obtain
+a supersingular bound without the positive upper density hypothesis
+of Proposition~\ref{density}.
+For $E/\Q$ it gives at least
+$\exp(c\log\log x/(\log\log\log x)^2)$ supersingular primes inert
+in $K$ for all sufficiently large $x$, a weaker rate than \eqref{D1}.
+
 Wang \cite[Proposition 4.4 and Theorem 4.3]{Wang} treats
 $K=\Q(\sqrt{-\Delta})$ for squarefree $\Delta\equiv7\bmod8$,
 $2\mid\Num(j_E)$ and type $I_0^*$ at each odd bad prime.
@@ -175,6 +185,8 @@ Section~\ref{average} treats all but one summand for a single conductor.
 In particular, a bound for a product over two CM orbits, as in the
 setting of Gross and Zagier \cite{GZ}, would average over the choice
 of anchor as well. Here the anchor can be prescribed.
+Section~\ref{units} applies Theorem~\ref{E} to modular $S$-units
+and large prime divisors.
 
 We use the main theorem of complex multiplication, the ideal and
 binary form descriptions of CM and the ring class number formula
@@ -1688,6 +1700,218 @@ rational closest root remains open. The sparsity in Theorem~\ref{D}
 does not control its size. The first proof of Theorem~\ref{A} avoids
 it by deleting conductors and uses no varying-level estimate.
 
+\section{Modular functions at CM points}\label{units}
+\subsection{Counting discriminants}
+Here $f$ denotes a nonconstant modular function, meromorphic at the
+cusps, for a finite-index subgroup of $\mathrm{SL}_2(\Z)$.
+We require $f$ to be algebraic over $\overline{\Q}(j)$, as in
+\cite{HMS}. There is no congruence or genus restriction. One may also
+start with a commensurable group and pass to the intersection.
+Put $u=f-\alpha$ for $\alpha\in\overline{\Q}$. We consider only CM
+points $t$ where $u(t)$ is finite and nonzero, and use the order
+discriminant of $j(t)$.
+
+For $x\in L^\times$ in any number field and a finite set $S$ of
+rational primes, put
+\[
+ L_p(x)=\sum_{v\mid p}\frac{[L_v:\Q_p]}{[L:\Q]}\log^-|x|_v,
+ \qquad T_S(x)=\sum_{p\notin S} L_p(x).
+\]
+Absolute values extend the usual ones. Thus $[L:\Q]T_S(x)$ is the
+logarithm of the absolute norm of the part outside $S$ of the
+numerator ideal $\mathfrak n_L(x)$ of $(x)$. The normalized sum is
+unchanged by extension. An $S$-unit is characterized by $T_S(x)=T_S(1/x)=0$.
+
+\begin{theorem}\label{F}
+Suppose $u$ has a zero or a pole in the upper half-plane. Choose
+$w=u$ or $1/u$ with an interior zero, and fix one such zero $P$.
+There exists $\delta_0>0$, independent of $S$, such that for each
+fixed $0\le\delta<\delta_0$ and $X\ge3$,
+\begin{equation}\label{sunitcount}
+ \#\{D:N\le X,\ \exists\,t\text{ of discriminant }D,\
+ T_S(w(t))\le\delta\log N\}
+ \ll_{f,\alpha,S,\delta}1+\log^* X .
+\end{equation}
+In particular this holds for $S$-unit values of $u$ and for almost
+$S$-units with $T_S(u(t))+T_S(1/u(t))\le\delta\log N$.
+The same bound holds for orbits of pairs $(j(t),u(t))$ over a fixed
+field of definition, with the constant also depending on that field.
+If $S$ is empty or $j(P)$ is a singular modulus, the set of
+discriminants is finite.
+\end{theorem}
+
+For $u=j$, HMR \cite{HMS} prove finiteness for every fixed $S$.
+For a general $u$ the count in \eqref{sunitcount} allows an infinite
+sparse sequence. The exclusion of modular units is necessary for a
+statement valid for every finite $S$. Indeed for $z=\lambda$,
+\[
+ 256(1-z+z^2)^3-jz^2(1-z)^2=0 .
+\]
+The leading and constant coefficients are both 256. As $j(t)$ is
+integral, $z(t)$ and its reciprocal are integral away from 2 for
+every CM point.
+
+\subsection{One pole and two local estimates}
+\begin{proof}[Proof of Theorem~\ref{F}]
+Let $C$ be the smooth projective curve of the function field
+$\overline{\Q}(j,w)$, with coordinates $J,w$. The compactified
+modular curve maps onto $C$. Points with finite $J$ come from the
+upper half-plane, and the poles of $J$ come from cusps. Thus the
+image of $P$, still denoted by $P$, is an algebraic point with
+$J(P)=\beta$ finite, even if $w$ also vanishes at a cusp.
+Put $a=\deg J$ and $g=g(C)$. Following the single-pole construction
+of Habegger \cite{Hab}, use Riemann--Roch at $(g+1)P$ to choose a
+function $G$ with pole divisor $mP$, $1\le m\le g+1$. Fix a number
+field $k$ over which all these data are defined, and put
+$d_k=[k:\Q]$. We use $t$ also for the image on $C$ of a CM point.
+It is algebraic since $J$ is finite.
+
+Write $\mathrm h$ for absolute logarithmic height. We have
+\begin{equation}\label{heightG}
+ \mathrm h(J(t))\le a\,\mathrm h(G(t))+O(1).
+\end{equation}
+Indeed an irreducible relation $Q(G,J)=0$ has degree in $G$ at most
+$[k(C):k(J)]=a$. Its coefficients as a polynomial in $J$ have no
+common zero. After specialization at $G(t)$, the projective height
+of the coefficient vector is at most $a\,\mathrm h(G(t))+O(1)$.
+The local root bounds, using the actual leading coefficient and the
+product formula, give \eqref{heightG}.
+
+At all places of $k$ and their extensions we have
+\begin{equation}\label{localG}
+ \log^+|G(t)|_v\le c_v+m\log^-|J(t)-\beta|_v .
+\end{equation}
+At infinity use regularity of $(J-\beta)^mG$ near $P$ and compactness
+away from $P$. Ramification of $J$ can only increase the order of
+the cancelling factor. On the whole inverse image of the affine
+$J$-line this product is regular, hence integral over $k[J]$ by
+finiteness of $J$. A monic equation and integrality of CM invariants
+give \eqref{localG} at finite places.
+
+A second estimate, only at finite places, is
+\begin{equation}\label{outsideG}
+ \log^+|G(t)|_v\le c'_v+B\log^-|w(t)|_v .
+\end{equation}
+Indeed $(J,1/w)$ maps $C$ finitely onto its projective image in
+$\mathbb P^1\times\mathbb P^1$, being proper with finite fibres.
+The inverse image of the affine chart with both coordinates finite
+excludes $P$. There $G$ is regular, hence integral over $k[J,1/w]$.
+Choose $B\ge1$ bounding the degrees in $1/w$ of the coefficients of
+one monic equation. The nonarchimedean root bound gives
+\eqref{outsideG}. Both families of nonnegative constants vanish
+outside fixed finite sets, so their normalized sums are bounded
+independently of $S$ and of the field containing $t$.
+The same integrality argument over $k[J]$ for both $u$ and $1/u$
+shows that every modular unit has all CM values supported on some
+fixed finite prime set.
+
+\smallskip
+\noindent\emph{Passing to the full orbit.}
+Set aside the at most one discriminant with $H_D(\beta)=0$.
+For each complex conjugate $b$ of $\beta$,
+\begin{equation}\label{inftyF}
+ h^{-1}\sum_{H_D(z)=0}\log^-|z-b|=o(\log N).
+\end{equation}
+To extend the argument for \eqref{size}, choose $\xi$ with
+$j(\xi)=b$. Nearby $z$ have quadratic preimages $\tau$ near $\xi$,
+where $|j(\tau)-b|\asymp|\tau-\xi|^e$ with $e=3,2,1$ for
+$b=0,1728$ and the other values, respectively. In a fixed compact
+neighborhood the primitive quadratic equation of $\tau$ has
+coefficients $O_\xi(\sqrt N)$, as in the proof of \eqref{size}.
+Thus $\mathrm h(\tau)=O_\xi(\log N)$, and \cite[Lemma 8]{Hab}
+bounds each negative part by $O_b(\log N)$. For each $\eps>0$,
+dispersal \cite[Theorem B]{HMS} puts at most $\eps h$ roots in
+a sufficiently small fixed ball for large $N$, since $h\to\infty$.
+Outside it the summands are bounded. This proves \eqref{inftyF}.
+
+Write
+\[
+ M_p(D)=\max_{\sigma:k\hookrightarrow\C_p}
+ \frac1h\sum_{H_D(z)=0}\log^-|z-\sigma\beta|_p .
+\]
+Fix an embedding of $k$ at any place and average over its extensions
+to a field containing $k$ and $t$. The images of $J(t)$ occur with
+equal multiplicities on a relative orbit of size
+$[k(J(t)):k]\ge h/d_k$. For nonnegative summands the relative mean
+is at most $d_k$ times the full mean. Thus
+$L_p(J(t)-\beta)\le d_k M_p(D)$, and the archimedean mean is
+$o(\log N)$. Also the at most $ah$ lifts over a discriminant form
+at most $ad_k$ relative orbits. Their images give the asserted orbit
+bound, enlarging the field of definition if necessary.
+
+Use \eqref{localG} at infinity and above $S$, and \eqref{outsideG}
+elsewhere. By \eqref{heightG} and \cite[Proposition 4.3]{BHK},
+with $b_0=3/\sqrt5$ we obtain
+\begin{equation}\label{transferF}
+ (b_0/a-o(1))\log N
+ \le m d_k\sum_{p\in S} M_p(D)+B T_S(w(t))+O(1).
+\end{equation}
+Take $\delta_0=b_0/(aB)$ and put $\Delta=b_0/a-B\delta>0$.
+For $S=\varnothing$ this proves finiteness. Otherwise a successful
+large discriminant gives some $p\in S$ with
+$M_p(D)>c\log N$, where $c=\Delta/(2md_k|S|)$.
+Nonintegral centers contribute zero. At an integral center the sum
+before division by $h$ equals $-\log|H_D(\sigma\beta)|_p$.
+Apply \eqref{E2} to at most $d_k|S|$ pairs to get
+\eqref{sunitcount}. If $\beta$ is CM, \eqref{global} bounds the
+closest term divided by $h$ by $O_\beta(\log N/h)$, while
+\eqref{integral} and \eqref{derivative} bound the rest by $O(1)$.
+This gives finiteness for fixed $S$.
+\end{proof}
+
+\subsection{A moving prime threshold}
+For a positive integer $n$ let $P^+(n)$ be its largest prime factor,
+with $P^+(1)=1$. Let $C_E$ be an absolute implied constant in the
+first bound of \eqref{derivative}.
+\begin{corollary}\label{movingF}
+With the choices in Theorem~\ref{F} and its proof, take
+\[
+ 0<\eta<\min\{10^{-6},\Delta/(md_k C_E)\},\qquad
+ Y=T^\eta,\qquad S_Y=\{p:p\le Y\}.
+\]
+For all sufficiently large $T$, apart from at most
+$[\Q(\beta):\Q]\pi(Y)$ discriminants with $T\le N\le2T$,
+every admissible $t$ satisfies
+\[
+ T_{S_Y}(w(t))>\delta\log N,\qquad
+ P^+\bigl(\mathrm N\mathfrak n_L(w(t))\bigr)>Y .
+\]
+Here $L$ is any number field containing the value. If $\beta$ is CM
+there are no exceptions for large $T$. If $w$ has no interior pole,
+one may replace the ideal norm by $|\Num N_{L/\Q}(w(t))|$.
+\end{corollary}
+\begin{proof}
+Fix $A>6$. For each $p\le Y$ and each distinct image of $\beta$,
+Theorem~\ref{D} allows at most one discriminant with a root of
+depth greater than $A\log N$, since $2T\le T^{A/3-1}/4$ eventually.
+For CM centers \eqref{global} rules out such depths directly.
+For all remaining discriminants, \eqref{integral} gives
+\begin{align*}
+ \sum_{p\le Y} M_p(D)
+ &\le C_E\sum_{p\le Y}\frac{\log p}{p}
+ + C_E\pi(Y)N^{-10^{-6}}\log(2N)
+ +\frac{A\pi(Y)\log N}{h}\\
+ &\le (C_E\eta+o(1))\log N
+\end{align*}
+by Mertens' estimate and $h\ge N^{1/3}$ eventually.
+Now \eqref{transferF} gives the claim. When $w$ has no interior pole
+it is integral over $k[J]$. Away from a fixed finite set all
+valuations of its CM values are nonnegative, so no cancellation is
+possible above $p>Y$ for large $T$.
+\end{proof}
+
+\begin{remark}
+For general $u$, valuations at different places above the same prime
+can cancel in the field norm. For example $u=(j-i)/(j+i)$ has an
+interior zero and pole. Every discriminant has a real principal
+invariant (the principal form gives real $q$). At that invariant
+complex conjugation sends $u$ to its reciprocal, so its norm in $\Q(j,i)$
+is one and its norm in $\Q(u)$ has absolute value one. At $j=1728$ the two
+valuations above 5 are $1$ and $-1$.
+The positive parts in \eqref{outsideG} retain the numerator
+contribution before any such cancellation.
+\end{remark}
+
 \appendix
 \section{Route B and an alternative height estimate}\label{alternative}
 \subsection{Qualitative sparsity and the truncated average}
@@ -1956,6 +2180,18 @@ $t=-7/8$ has traces $1,-3,0$ at $5,11,19$ respectively.
 Finally $(2+i)/(2-i)$ in $\Q(i)$ has field norm one and numerator
 ideal norm five. The script also checks coprimality after clearing
 denominators in three monic polynomials.
+
+\subsection{Modular units and projection}
+\texttt{verify\_v3\_modular\_sunits.py} checks the endpoint
+coefficients for $\lambda$, the relative factor at $D=-15$ and
+cancellation both across conjugates and between branches. For $j$, a cube root of $j$,
+a coordinate on $X_0(2)$ and $\lambda$, it pulls back ten linear or
+quadratic class polynomials under $J=A/B$. Newton polygons after
+translation measure the positive valuation mass over each fibre
+with multiplicities. The script checks 2430 local projections and
+2400 instances of \eqref{integral} at integral centers, using
+$H_D'(z)^2=\mathrm{disc}(H_D)$ in the quadratic case. These finite
+comparisons give no numerical value for $C_E$.
 
 \begin{thebibliography}{99}
 \bibitem{BHK}

@@ -2,11 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25656611.svg)](https://doi.org/10.5281/zenodo.25656611)
 
-Paper 5, version 2.0.0, December 26, 2026.
+Paper 5, version 3.0.0, December 27, 2026.
 
 **Sole responsible author** omoriray
 
-The v2.0.0 release candidate uses the [concept DOI](https://doi.org/10.5281/zenodo.25656611).
+The v3.0.0 release candidate uses the [concept DOI](https://doi.org/10.5281/zenodo.25656611).
 The [v1.0.0 record](https://doi.org/10.5281/zenodo.25656612) remains available.
 
 **Methodology and AI Assistance Disclosure** appears in
@@ -31,6 +31,8 @@ The journal template retains commented contact fields for submission.
   infinitely often. It assumes positive upper relative density of prime
   conductors whose numerator factors above a fixed cutoff are all good
   supersingular primes. Neither result assumes an approximation conjecture.
+  The [companion preprint](https://github.com/OmoriRay/Supersingular-Primes-Quadratic-Splitting)
+  gives an unconditional supersingular bound at a different rate.
 - Theorems B and C cover ordinary and nonintegral centers and uniform
   separation, including primes 2 and 3. Theorem D bounds exceptional
   discriminants for A > 6 and gives local rigidity for A >= 6.
@@ -38,10 +40,22 @@ The journal template retains commented contact fields for submission.
   Corollary (E2) gives an iterated-logarithm count of exceptional class
   polynomial values. The locally rational closest root remains open
   for general non-CM algebraic centers.
+- Theorem F gives an unconditional O(1 + log* X) bound for order
+  discriminants up to X admitting an S-unit value of u = f - alpha
+  at a CM point. Here f is a modular function defined over the algebraic
+  numbers, alpha is algebraic and u has an interior zero or pole.
+  The result includes almost S-units with small normalized valuation
+  mass outside S. No genus or congruence assumption is needed.
+  For a suitable fixed eta > 0, all but O(pi(T^eta)) discriminants in
+  [T, 2T] satisfy the following bound. For each admissible CM value,
+  its numerator ideal has a prime divisor of residue characteristic
+  greater than T^eta, using 1/u if the chosen interior point is a pole.
+  Rational field norms can lose these primes by cancellation. The
+  field-norm conclusion holds for functions without interior poles.
 
 Appendix A gives a second proof of Theorem A using qualitative density
 zero and Theorem E, plus a primitive-ideal estimate for batch heights.
-Appendix B describes all four supplementary verification scripts.
+Appendix B describes all five supplementary verification scripts.
 
 ## Reproduce
 
@@ -75,6 +89,7 @@ python -B scripts/verify_cm_separation.py
 python -B scripts/verify_round2b.py
 python -B scripts/verify_round3_audit.py
 python -B scripts/verify_v2_upgrades.py
+python -B scripts/verify_v3_modular_sunits.py
 ```
 
 Use [CITATION.cff](CITATION.cff) for citation metadata. See
