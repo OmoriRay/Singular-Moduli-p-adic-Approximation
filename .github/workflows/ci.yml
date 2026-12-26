@@ -1,0 +1,26 @@
+name: Check manuscripts
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: wtfjoke/setup-tectonic@v3
+        with:
+          tectonic-version: 0.17.0
+      - name: Compile both editions and inspect diagnostics
+        shell: bash
+        run: |
+          set -eo pipefail
+          for edition in main tlms-submission; do
+            tectonic --keep-logs "paper/$edition.tex" 2>&1 | tee "paper/$edition.build.log"
+            test -s "paper/$edition.pdf"
+            if grep -Ei 'warning:|error:|overfull|underfull|undefined (references|citations)|missing character' "paper/$edition.log" "paper/$edition.build.log"; then
+              exit 1
+            fi
+          done
+          node scripts/ascii-pdf.mjs
+      - name: Verify all files and run the three computations
+        run: node .github/check.mjs --compare-head
