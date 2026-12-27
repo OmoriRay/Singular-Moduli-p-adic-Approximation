@@ -8,7 +8,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Uniform p-adic Separation of Singular Moduli, Truncated Orbit Averages, and Lower Bounds for Primes with Prescribed CM in Reduction';
-const version = '3.0.1';
+const version = '4.0.0';
 const date = 'December 27, 2026';
 const author = 'omoriray';
 
@@ -44,6 +44,7 @@ function checkPaper(path) {
   const src = read(path);
   assert.doesNotMatch(src, /check\s*\.\s*mjs|\.github/i, 'Infrastructure in ' + path);
   const tex = src.replaceAll('\r\n', '\n').replace(/(?<!\\)%.*/g, '');
+  assert.doesNotMatch(tex, /\\tag\b|\\numberwithin\{equation\}|\\setcounter\{equation\}/);
   const matches = pattern => Array.from(tex.matchAll(pattern), m => m[1]);
   const labels = matches(/\\label\{([^}]+)\}/g);
   const refs = matches(/\\(?:ref|eqref|pageref|autoref|nameref)\*?\{([^}]+)\}/g);
@@ -56,8 +57,8 @@ function checkPaper(path) {
   assert.deepEqual(refs.filter(k => !labels.includes(k)), [], 'Undefined references in ' + path);
   assert.deepEqual(cites.filter(k => !keys.includes(k)), [], 'Missing citations in ' + path);
   assert.deepEqual(keys.filter(k => !cites.includes(k)), [], 'Uncited entries in ' + path);
-  assert.equal(matches(/\\begin\{(theorem)\}/g).length, 6);
-  assert.deepEqual(matches(/\\begin\{theorem\}\\label\{([A-Z])\}/g), ['A', 'B', 'C', 'D', 'E', 'F']);
+  assert.equal(matches(/\\begin\{(theorem)\}/g).length, 9);
+  assert.deepEqual(matches(/\\begin\{theorem\}\\label\{([A-Z])\}/g), ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']);
   assert.deepEqual(matches(/pdftitle=\{([^}]*)\}/g), [title]);
   const titles = matches(/\\title(?:\[[^\]]*\])?\{([^}]*)\}/g);
   assert.deepEqual(titles.map(t => t.replace('$p$', 'p').replaceAll('\n', ' ')), [title]);
@@ -85,13 +86,14 @@ function checkPaper(path) {
     heading + '\n' + block[0].replaceAll('\r\n', '\n') + '\n\n');
   assert(block[1].includes(author + ' directed the project and is solely responsible'));
   console.log(path + ' has ' + labels.length + ' labels and ' + keys.length + ' cited entries, ' + rebuilt.length + ' pages');
-  return src.replaceAll('\r\n', '\n');
+  return { rendered: rebuilt, source: src.replaceAll('\r\n', '\n') };
 }
 
 checkTree('.');
 const main = checkPaper('paper/main.tex');
 const journal = checkPaper('paper/tlms-submission.tex');
-assert.equal(journal, main.replace('\\author{omoriray}',
+assert.deepEqual(journal.rendered, main.rendered, 'Different PDF page commands');
+assert.equal(journal.source, main.source.replace('\\author{omoriray}',
   '\\author{omoriray}\n% \\address{[Institution and postal address]}\n% \\email{[Corresponding author\'s email]}'),
   'Manuscripts differ outside the journal contact fields');
 const metadata = JSON.parse(read('.zenodo.json'));
@@ -113,7 +115,7 @@ assert.deepEqual(cff.match(/^ *authors:\n(?: +- .*\n)+/gm),
 console.log('ASCII, metadata and edition sync passed');
 
 for (const file of ['verify_cm_separation.py', 'verify_round2b.py', 'verify_round3_audit.py', 'verify_v2_upgrades.py',
-    'verify_v3_modular_sunits.py']) {
+    'verify_v3_modular_sunits.py', 'verify_v4_local_and_thresholds.py']) {
   const result = spawnSync('python', ['-B', 'scripts/' + file], { stdio: 'inherit' });
   if (result.error) throw result.error;
   assert.equal(result.status, 0, file + ' failed');

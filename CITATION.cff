@@ -3,7 +3,7 @@ message: "Please cite this preprint using the author and version below."
 title: "Uniform p-adic Separation of Singular Moduli, Truncated Orbit Averages, and Lower Bounds for Primes with Prescribed CM in Reduction"
 authors:
   - name: "omoriray"
-version: "3.0.1"
+version: "4.0.0"
 date-released: "2026-12-27"
 keywords:
   - "singular moduli"
@@ -18,7 +18,7 @@ keywords:
   - "MSC 2020 11F37"
   - "MSC 2020 11G05"
   - "MSC 2020 11R52"
-abstract: "For every geometrically non-CM elliptic curve over a number field and every imaginary quadratic field, we obtain an unconditional lower bound of order log x / log log x for good places of norm at most x admitting the field in the geometric endomorphism algebra of the reduction. A separate supersingular result over the rationals assumes positive upper relative density of suitable prime conductors. We prove uniform p-adic separation, a truncated orbit average and an iterated-logarithm bound for exceptional class polynomial values. For modular functions defined over the algebraic numbers with an interior zero or pole, we bound the number of discriminants admitting S-unit or almost S-unit CM values and obtain a moving prime threshold for numerator ideals."
+abstract: "For every geometrically non-CM elliptic curve over a number field and every imaginary quadratic field, we obtain an unconditional lower bound of order log x / log log x for good places of norm at most x admitting the field in the geometric endomorphism algebra of the reduction. A separate supersingular result over the rationals assumes positive upper relative density of suitable prime conductors. We prove uniform p-adic separation, a truncated orbit average and an iterated-logarithm bound for exceptional class polynomial values. For non-CM centers we count exceptional roots above exponent one for a fixed prime and a fixed non-CM center of finite local degree and at exponent two uniformly in the prime for a fixed algebraic number. We give local degree tests, transcendental examples in every supersingular disc and a resultant bound across primes. For modular functions defined over the algebraic numbers with an interior zero or pole, we bound the number of discriminants admitting S-unit or almost S-unit CM values and obtain a moving prime threshold for numerator ideals."
 preferred-citation:
   type: unpublished
   title: "Uniform p-adic Separation of Singular Moduli, Truncated Orbit Averages, and Lower Bounds for Primes with Prescribed CM in Reduction"
@@ -26,4 +26,4 @@ preferred-citation:
     - name: "omoriray"
   year: 2026
   month: 12
-  notes: "Paper 5, preprint v3.0.1, December 27, 2026."
+  notes: "Paper 5, preprint v4.0.0, December 27, 2026."

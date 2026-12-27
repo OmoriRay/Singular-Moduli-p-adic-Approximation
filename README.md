@@ -2,11 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25656611.svg)](https://doi.org/10.5281/zenodo.25656611)
 
-Paper 5, version 3.0.1, December 27, 2026.
+Paper 5, version 4.0.0, December 27, 2026.
 
 **Sole responsible author** omoriray
 
-The v3.0.1 release candidate uses the [concept DOI](https://doi.org/10.5281/zenodo.25656611).
+The v4.0.0 release candidate uses the [concept DOI](https://doi.org/10.5281/zenodo.25656611).
 The [v1.0.0 record](https://doi.org/10.5281/zenodo.25656612) remains available.
 
 **Methodology and AI Assistance Disclosure** appears in
@@ -27,7 +27,7 @@ The journal template retains commented contact fields for submission.
   for all sufficiently large x, over every number field, for a geometrically
   non-CM elliptic curve and any prescribed imaginary quadratic field.
   It counts ordinary and supersingular places together.
-- Proposition 1.1 (D1) gives a supersingular bound over the rationals
+- Proposition 1.1 gives a supersingular bound over the rationals
   infinitely often. It assumes positive upper relative density of prime
   conductors whose numerator factors above a fixed cutoff are all good
   supersingular primes. Neither result assumes an approximation conjecture.
@@ -36,8 +36,14 @@ The journal template retains commented contact fields for submission.
 - Theorems B and C cover ordinary and nonintegral centers and uniform
   separation, including primes 2 and 3. Theorem D bounds exceptional
   discriminants for A > 6 and gives local rigidity for A >= 6.
+  Section 5 counts exceptional roots in O(1 + log log X) for fixed
+  p and a fixed non-CM center of finite local degree when A > 1.
+  This order is attained by transcendental centers. For a fixed global
+  non-CM algebraic center the count is uniform in p at A = 2, or
+  for A > 1 within one CM field, uniformly in that field. Same-D
+  uniqueness and local rationality at A = 2 require good primes.
 - Theorem E bounds the orbit average after omitting one closest root.
-  Corollary (E2) gives an iterated-logarithm count of exceptional class
+  Corollary 3.4 gives an iterated-logarithm count of exceptional class
   polynomial values. The locally rational closest root remains open
   for general non-CM algebraic centers.
 - Theorem F gives an unconditional O(1 + log* X) bound for order
@@ -52,10 +58,17 @@ The journal template retains commented contact fields for submission.
   greater than T^eta, using 1/u if the chosen interior point is a pole.
   Rational field norms can lose these primes by cancellation. The
   field-norm conclusion holds for functions without interior poles.
+- Theorem G gives local degree and Katz tests, high conductor bounds
+  and density-one screening at level zero. Theorem H constructs
+  transcendental centers with arbitrary approximation rates in every
+  supersingular disc, including at 2 and 3.
+- Theorem I counts O(X^(3/2)) exceptional prime-discriminant pairs
+  for each A > 0. It also gives a fixed-prime rational approximation
+  criterion and local isogeny propagation with a conjugate return test.
 
 Appendix A gives a second proof of Theorem A using qualitative density
 zero and Theorem E, plus a primitive-ideal estimate for batch heights.
-Appendix B describes all five supplementary verification scripts.
+Appendix B describes all six supplementary verification scripts.
 
 ## Reproduce
 
@@ -90,6 +103,7 @@ python -B scripts/verify_round2b.py
 python -B scripts/verify_round3_audit.py
 python -B scripts/verify_v2_upgrades.py
 python -B scripts/verify_v3_modular_sunits.py
+python -B scripts/verify_v4_local_and_thresholds.py
 ```
 
 Use [CITATION.cff](CITATION.cff) for citation metadata. See

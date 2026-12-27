@@ -17,7 +17,6 @@
 \newtheorem{corollary}[lemma]{Corollary}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
-\numberwithin{equation}{section}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\C}{\mathbb C}
@@ -37,7 +36,7 @@
 \title[Separation of singular moduli and CM reductions]{Uniform $p$-adic Separation of Singular Moduli,
 Truncated Orbit Averages, and Lower Bounds for Primes with Prescribed CM in Reduction}
 \author{omoriray}
-\date{December 27, 2026 (v3.0.1)}
+\date{December 27, 2026 (v4.0.0)}
 \subjclass[2020]{Primary 11G15, 11J61; Secondary 11F37, 11G05, 11R52}
 \keywords{Singular moduli, $p$-adic approximation, complex multiplication,
 supersingular primes, Brandt matrices, ternary quadratic forms, modular $S$-units}
@@ -54,6 +53,12 @@ bound for exceptionally small class polynomial values. We deduce
 the same bound for discriminants admitting $S$-unit or almost
 $S$-unit CM values of algebraic modular functions with an interior
 zero or pole, and a moving prime threshold for numerator ideals.
+For non-CM centers the number of roots of depth greater than
+$A\log|D|$ up to discriminant size $X$ is $O(1+\log\log X)$
+for $A>1$ at fixed prime and fixed finite-degree local center,
+and uniformly in the prime for $A=2$ at a fixed algebraic number.
+We give local degree tests, construct transcendental centers in
+every supersingular disc and count exceptional pairs across primes.
 The closest-root problem remains open for general non-CM algebraic
 centers.
 \end{abstract}
@@ -188,6 +193,11 @@ setting of Gross and Zagier \cite{GZ}, would average over the choice
 of anchor as well. Here the anchor can be prescribed.
 Section~\ref{units} applies Theorem~\ref{E} to modular $S$-units
 and large prime divisors.
+Section~\ref{new} sharpens the counts in Theorem~\ref{D}.
+Theorem~\ref{G} excludes high conductor layers and screens level
+zero. Theorem~\ref{H} shows why finite local degree alone cannot
+control the closest root. Theorem~\ref{I} relates the global
+resultant to local approximation and isogeny propagation.
 
 We use the main theorem of complex multiplication, the ideal and
 binary form descriptions of CM and the ring class number formula
@@ -1913,6 +1923,878 @@ The positive parts in \eqref{outsideG} retain the numerator
 contribution before any such cancellation.
 \end{remark}
 
+\section{Local degree, exceptional roots and variation of the prime}\label{new}
+Write $f=bp^k$, $p\nmid b$, $D_0=db^2$, $K=K_d$ and
+$w_0=w_{d,b}$. Put $U_a=W(\F_{p^a})[1/p]$.
+For averages only, omit any diagonal term as in \cite{Wang}.
+Call a rational prime good for a global non-CM $\alpha$ if $p>3$,
+$p$ is unramified in $F=\Q(\alpha)$ and both $\alpha$ and
+$\alpha-1728$ are units at every place above $p$.
+
+\subsection{Local orbits and exclusion}
+\begin{theorem}\label{G}
+Let $\alpha\in\C_p$ with $s=d_p(\alpha)=[F_p:\Q_p]<\infty$, $F_p=\Q_p(\alpha)$.
+Set
+\[
+ I=\begin{cases}1&k=0,\\
+ (p-\chi_d(p))p^{k-1}/w_0&k>0,\end{cases}
+ \qquad m=Ir,
+\]
+where $r$ is the order in $\operatorname{Pic}\OO_{D_0}$ of the
+contraction of a prime of $K$ above $p$. If $m\nmid s$, every
+root lies outside $F_p$. This holds in particular for nonsplit $p$ if
+\begin{equation}\label{highlevel}
+ k\ge1+\lfloor\log_p(3s)\rfloor .
+\end{equation}
+Every outside root satisfies $R_p(z;\alpha)\le6\log N$.
+For an integral center and an outside closest root $z$,
+\begin{equation}\label{outsideavg}
+ 0\le S_p(\alpha;D)/h\le 2 B_p(D,z).
+\end{equation}
+Thus on the excluded families we have the pointwise bound and,
+for global algebraic centers, both parts of Wang's Conjecture~2
+for every fixed $0<\mu<1$. The layer and density statements below
+give further tests.
+\end{theorem}
+\begin{proof}
+We give the exact orbit calculation. Compare \cite[Theorem 3.3
+and Proposition 3.6]{LLO} on prime decomposition.
+The ring class field $L_f=K(z)$ is Galois over $\Q$ since
+conjugation preserves the order and acts by inversion on
+\[
+ G_f=\operatorname{Gal}(L_f/K)
+ =K^\times\backslash\mathbb A_{K,\mathrm{fin}}^\times/
+ \widehat{\OO}_D^\times .
+\]
+By CM reciprocity the local multiplicative group maps onto the
+relative decomposition group $B$, its units onto inertia.
+Projection to conductor $b$ changes only the $p$ component.
+For $k>0$ the kernel is
+\[
+ \OO_{K,p}^\times/
+ ((\Z_p+p^k\OO_{K,p})^\times\OO_{D_0}^\times),
+ \qquad \OO_{K,p}=\OO_K\otimes\Z_p .
+\]
+Indeed a cancelling global multiplier must be a unit everywhere
+and a $b$-order unit away from $p$. Inert and ramified unit counts
+modulo $p^k$ are $(p^2-1)p^{2k-2}$ and $(p-1)p^{2k-1}$.
+Divide by $(p-1)p^{k-1}$ and then by the unit index $w_0$
+(equal to one for $b>1$). In the split case either branch generates
+the quotient modulo diagonal units, of size $(p-1)p^{k-1}$
+before the global unit division. Thus the relative ramification
+index is $I$, including wild inertia. The lower layer is unramified
+with Frobenius of order $r$, giving residue degree $r$ and $|B|=m$.
+
+Inert primes give $r=1$. At ramified primes $r\mid2$ since the
+prime squares to $(p)$, and $r=1$ precisely when
+$a^2+|D_0|c^2=4p$ with integers $a\equiv D_0c\bmod2$,
+by writing a generator of norm $p$. Thus $|D_0|>4p$ forces $r=2$.
+At split primes every root has degree $m$, since the absolute
+decomposition group is $B$ acting freely. Otherwise it has order
+$2m$. Label the roots by $x\in G_f$ using the real principal root.
+For a reflection $u c_\infty$ in this group, with $c_\infty$
+complex conjugation, the orbit consists of $Bx$ and $Bux^{-1}$.
+Hence
+\begin{equation}\label{rootorbit}
+ [\Q_p(z_x):\Q_p]=
+ \begin{cases}m&x^2\in uB,\\2m&x^2\notin uB.\end{cases}
+\end{equation}
+Using inertia instead gives index $I$ for inert or split primes,
+and $I$ or $2I$ by the same reflection test for ramified primes.
+Repeated factors modulo $p$ alone do not determine these degrees.
+
+Containment forces $m\mid s$. Comparing just the absolute local
+degree of $L_f$ with $s$ fails already for $D=-3,p=2$,
+$\alpha=2^{20}$, with local degree two but rational root zero
+of depth $20\log2>6\log3$. For nonsplit primes $I\ge p^k/3$,
+giving \eqref{highlevel}. For all splitting types one may take
+$k\ge\max(1,2+\lfloor\log_p(3s/(p-1))\rfloor)$.
+An outside root has a distinct conjugate $z'$ over $F_p$ at equal
+distance. Thus $R_p(z;\alpha)\le R_p(z;z')\le6\log N$ by
+\eqref{same}, also at most $\delta_e\log N$ in a common disc by
+\eqref{fiber} and Lemma~\ref{marked}. For a closest such root
+the deleted sum still contains its equal, proving \eqref{outsideavg}
+by \eqref{integral}. Apply Theorem~\ref{E} and $\log p\ge\log2$.
+Nonintegral centers give negative sums. Compare Wang's fixed odd
+prime and fixed fundamental discriminant high-level estimate
+\cite{Wang}, with discriminant exponent $2k$.
+\end{proof}
+
+\paragraph{Katz layers.}
+For a positive-depth root in the supersingular disc of $\alpha$,
+outside the inert zero layer, let $M=(p+1)p^{k-1}$ in the inert
+case and $M=2p^k$ in the ramified case. Write $e_\alpha$ for
+the ramification index of $F_p$. Adjoining $\xi_e$ preserves the
+value group, so \eqref{katz} gives
+\begin{equation}\label{layerbound}
+ M\nmid e_\alpha\delta_e\ \Longrightarrow\
+ R_p(z;\alpha)=\min\{v_p(\alpha-\xi_e),\delta_e/M\}\log p
+ \le(\delta_e/M)\log p .
+\end{equation}
+The valuations are distinct. The same argument applied to the root itself yields
+$M/\gcd(M,\delta_e)\mid e_z$, so the hypothesis excludes
+$z$ from $F_p$. It holds for $p^k>12e_\alpha$, yielding
+$R_p\le12p^{-k}\log p$ and a uniform mean directly, and at ramified
+level zero for odd $e_\alpha\delta_e$. At inert level zero only
+$v_p(z-\xi_e)\ge\delta_e$ is available.
+
+At good primes with $p\mid D$ every positive-depth supersingular
+root has $e_\alpha=\delta_e=1$ and is therefore outside.
+At such good primes with $p\mid D$, the sum at an integral
+supersingular place is zero if there is no positive term, and
+otherwise \eqref{outsideavg} applies.
+The disc restriction matters. At $p=23$, $\alpha=19/24$ reduces
+to $8000\bmod23$, supersingular since $(-8/23)=-1$, and
+nonelliptic. Yet
+\[
+ H_{-23}(X)=X^3+3491750X^2-5151296875X+12771880859375
+\]
+has a simple root at $3\equiv1728\bmod23$ with derivative $3$
+modulo 23. Its Hensel lift is rational over $\Q_{23}$ at depth zero.
+
+\paragraph{Density one at level zero.}
+If $\sigma\in G_{\Q_p}$ fixes $z$, reverses $K$ and induces
+arithmetic Frobenius to an integer power $a$, then for every odd
+prime divisor $q\ne p$ of $D$,
+\begin{equation}\label{torsionsign}
+ \left(\frac{-p^a}{q}\right)=1 .
+\end{equation}
+Take a model over $\Q_p(z)$. Differentials identify the action on
+CM, so $\sigma$ reverses $\sqrt D$. On $q$-torsion this is a
+nonzero square-zero operator, since factorization through $[q]$
+would put $\sqrt D/q$ in the order despite its second coefficient
+$2/q$. In a Jordan basis an invertible anticommuting matrix is
+upper triangular with diagonal $b,-b$. The Weil pairing gives
+determinant $p^a$. This also works for $q\mid f$.
+
+Fix $p$ and take $k=0$. For inert $p$ an odd prime divisor
+$q\ne p$ of $D$ with
+$(-p/q)=-1$ rules out degree one by Frobenius, leaving degree two
+and excluding all roots for odd $s$. For ramified $p$, $N>4p$,
+suppose odd prime divisors $q_1,q_2\ne p$ of $D$ satisfy
+$(-1/q_1)=(-p/q_2)=-1$. They may coincide. Degree two would give
+a stabilizing reflection by \eqref{rootorbit}. Lift it with integral
+Frobenius exponent by adjusting by the absolute group of the
+completed ring class field, whose residue image consists of multiples
+of its residue degree. Either parity contradicts \eqref{torsionsign}.
+Thus every degree is four, sufficient for exclusion if $4\nmid s$.
+
+Each factor condition holds with relative natural density one in
+its indicated family ordered by $N$. For either quadratic character
+of $\Q(i)$ or $\Q(\sqrt{-p})$, bounded period sums bound $L(t,\chi)$
+above as $t\downarrow1$. Its positive Euler product gives
+\[
+ 2\sum_{\chi(q)=-1}q^{-t}=\log\zeta(t)-\log L(t,\chi)+O_p(1)
+ \longrightarrow\infty .
+\]
+Avoidance of finite subsets away from $2,p$ has density
+$\prod(1-1/q)$ tending to zero. Both families have positive lower
+density by taking $D\equiv1\bmod4$ with nonsquare residue or
+$v_p(D)=1$ for odd $p$. At two take $D\equiv5\bmod8$ or
+$D\equiv8\bmod16$ respectively, the latter having $D/4$ outside
+the order discriminants.
+
+\subsection{Lifting precision}
+Fix a supersingular $e$ and write $R=\End(e)$,
+$R_p^{\rm end}=R\otimes\Z_p$. For a good lift over a complete
+mixed characteristic discrete valuation ring $\OO$ with algebraically
+closed residue field put $p=u\varpi^{e_0}$ with $u$ a unit.
+Write $A_i\subset R$ for endomorphisms lifting modulo $\varpi^i$.
+Rigidity makes each lift unique. Put $l=1+\lfloor e_0/(p-1)\rfloor$,
+replacing this by one if $e_0=1$.
+
+\begin{lemma}\label{precision}
+For $i\ge l$, $pA_i\subset A_{i+e_0}$ and
+\begin{equation}\label{backstep}
+ x\in A_i\setminus A_{i+1}\ \Longrightarrow\
+ px\in A_{i+e_0}\setminus A_{i+e_0+1}.
+\end{equation}
+If $0\ne c\in A_n$ has trace zero and zero differential on the
+truncation, then
+\begin{equation}\label{backbound}
+ n/e_0\le r+l,\qquad r=\lfloor v_p(\nrd c)/2\rfloor .
+\end{equation}
+In particular $c\in p^{n-1}R$ over an unramified base.
+\end{lemma}
+\begin{proof}
+On flat opens the formal parameter of a difference satisfies
+\[
+ [p](\varpi^i z)\equiv u\varpi^{i+e_0}z
+ \pmod{\varpi^{i+e_0+1}} .
+\]
+Indeed the invariant differential argument of Lemma~\ref{marked}
+handles degrees below $p$, and $(p-1)i>e_0$ handles the rest.
+For $p=2,e_0=i=1$ the quadratic coefficient vanishes modulo two
+by height two. Thus multiplication induces an isomorphism on the
+indicated graded pieces. Lift a homomorphism locally on affines by
+smoothness to level $i+e_0+1$. Overlap differences, errors at zero
+and errors in addition lie at level $i$. Multiplication by $p$
+therefore glues the maps to a homomorphism at level $i+e_0$.
+If $px$ lifts one step further, rigidity identifies its restriction
+with this map. By graded surjectivity correct the local lifts at
+level $i$ so their multiples equal the given lift. Graded injectivity
+on overlaps and common refinements on the product now kills all
+three errors modulo $\varpi^{i+1}$, proving \eqref{backstep}.
+For any $i\ge1$ the same gluing across just one square-zero step
+gives $pA_i\subset A_{i+1}$ since $p$ kills that kernel.
+
+The maximal order valuation gives $c=p^rw$ with $w\in R$ and
+$v_p(\nrd w)\le1$, by divisibility in an integral basis.
+Rigidity lifts $c^2=-\nrd c$, so differentiation gives
+$n/e_0\le2r+1$. This suffices for $r<a=l-1$. Otherwise suppose
+$n/e_0>r+a+1$. We have $p^aw\in A_l$, hence also in $A_{n'}$
+for $n'=n-(r-a)e_0$ since a first failure earlier would propagate
+by \eqref{backstep} to failure of $c$ by level $n$.
+Near zero translate local lifts to preserve zero. The differential
+at level $j+e_0$ of the multiple is $p$ times any lift of the old
+differential at level $j$. Iterating up to $n$ shows that the
+differential of $p^aw$ vanishes modulo $\varpi^{n'}$.
+Squaring gives $n'/e_0\le2a+1$, a contradiction.
+\end{proof}
+
+\subsection{A transcendental obstruction in every supersingular disc}
+\begin{theorem}\label{H}
+For every prime $p$, supersingular $j_0\in\F_{p^2}$ and function
+$\Phi:\mathbb N\to\mathbb R_{>0}$, put $a=[\F_p(j_0):\F_p]$.
+There is an $\alpha$ transcendental over $\Q$ and a sequence of
+inert level-zero roots $z_m$ with strictly increasing $N_m$ such that
+\begin{align*}
+ \bar z_m=\bar\alpha=j_0,\qquad
+ \Q_p(z_m)&=\Q_p(\alpha)=U_a,\\
+ R_p(z_m;\alpha)&>\max\{\Phi(N_m),N_m^3\}.
+\end{align*}
+Thus even minimal unramified degree cannot replace global
+algebraicity in either approximation question.
+\end{theorem}
+\begin{proof}
+Differentiation on $R$ induces the residue map to $\F_{p^2}$
+up to embedding. It kills $pR$ and the nilpotent radical modulo $p$,
+then embeds the residue field of the maximal order. The standard
+involution $u^*=\trd u-u$ acts there by Frobenius, by the two
+roots of the reduced polynomial for a nonscalar residue.
+
+If $du\notin\F_p$, its norm is a unit at $p$. There is a unique
+marked lift $E(u)$ over $W$ on which $u$ lifts. Indeed the unique
+lift of the finite \'etale kernel gives a quotient map on the marked
+disc, using the identification of the special quotient with $e$
+induced by $u$. Fixed points are exactly lifts admitting $u$.
+The fixed point equation has unit derivative. Otherwise a nonzero
+first-order deformation would admit $u$. To see the obstruction,
+trivialize the smooth curve on affine opens over the dual numbers.
+The gluing vector fields represent a nonzero class
+$\eta\in H^1(e,T_e)$, since in a trivial deformation translation
+restores the origin. On a common refinement with inverse images of
+target opens, differences of the local maps from the constant lift
+have coboundary $u^*\eta-du\,\eta$ in invariant coordinates.
+But on $H^1(e,\OO_e)=\Lie(\operatorname{Pic}^0 e)$ pullback acts
+by $d(u^*)=(du)^p\ne du$. This proves simplicity. Hensel lifting
+and the marked normal forms give the actual quotient isomorphism,
+with uniqueness also on truncations and over ramified extensions.
+Since $p^{n-1}R\subset A_n$ by one-step gluing, we obtain
+\begin{equation}\label{closeu}
+ u'-u\in p^{n-1}R,\quad du'\notin\F_p
+ \ \Longrightarrow\ E(u')\equiv E(u)\pmod{p^n}.
+\end{equation}
+
+Choose a model over $\F_{p^a}$. For $a=2$ the invariant is
+nonelliptic and $p\ge5$. The $p^2$-Frobenius and $[p]$ are purely
+inseparable of degree $p^2$, hence differ by an automorphism
+$\pm1$ after factoring relative Frobenius. All endomorphisms are
+therefore defined over $\F_{p^2}$. Take $T=V=R/\Z$.
+For $a=1$ take Frobenius $\pi$ of trace zero, automatic by Hasse
+and supersingularity for $p\ge5$. At two and three take
+$y^2+y=x^3$ and $y^2=x^3-x$, with three and four points respectively.
+Then $\pi^2=-p$. Put $C(u)=\pi u\pi^{-1}$ and take
+$T=\ker(1+C:V\to V)$. This is saturated of rank two since $V$
+is free and the centralizer of $\pi$ is $\Q(\pi)$.
+For $[u]\in T$, $u+C(u)$ is scalar, hence equals $\trd u$
+by taking traces. Thus $C(u)=u^*$ lifts on the same curve.
+Uniqueness fixes the marked class under Frobenius, and in both
+cases $j(E(u))\in\OO_{U_a}$.
+
+The map $T\to\F_{p^2}/\F_p$ induced by differentiation is nonzero.
+For $a=2$ this follows from surjectivity. For $a=1$ and odd $p$
+take $v-C(v)$ with $dv$ nonscalar, giving nonzero trace-zero
+differential. At two use $(x,y)\mapsto(\zeta_3 x,y)$, conjugate
+to its inverse with differential $\zeta_3$ in parameter $-x/y$.
+Choose basis elements $u,w$ of $T$ with $du$ nonscalar, subtracting
+a multiple of $u$ from $w$ to make $dw$ scalar. Use representatives
+in $R$ and set
+\[
+ u(t)=u+ptw,\quad z(t)=j(E(u(t))),\quad
+ Q(v)=4\nrd v-(\trd v)^2 .
+\]
+For integral $t$ the class is primitive even in $V$ by saturation.
+The characteristic-zero endomorphism ring specializes into
+$\Q(u(t))\cap R=\Z+\Z u(t)$ by commutativity and primitivity,
+and contains the generator. Hence the actual discriminant is
+$-Q(u(t))$, inert and prime to $p$ by irreducibility and separability
+modulo $p$ (at two the discriminant is $5\bmod8$).
+The form $Q$ is positive definite on $V$. By \eqref{closeu},
+$v_p(z(t)-z(t'))\ge2+v_p(t-t')$.
+
+Start at a sufficiently large positive integer $t_1$ on the
+increasing part of this quadratic. Recursively set
+$N_m=Q(u(t_m))$, $z_m=z(t_m)$, $t_{m+1}=t_m+p^{b_m}$,
+taking the least positive strictly increasing exponents satisfying
+$(2+b_m)\log p>\max(\Phi(N_m),N_m^3)$. The entire tail satisfies
+the required depth, so take $\alpha=\lim z_m$. Reduction forces
+degree at least $a$ inside $U_a$. If $\alpha$ were globally
+algebraic, discard at most one equality. The product formula on
+$\Q(\alpha,z_m)$ gives
+\[
+ R_p(z_m;\alpha)\le [\Q(\alpha):\Q]h(D_m)
+ (h_{\rm W}(\alpha)+h_{\rm W}(z_m)+\log2)
+ \ll_\alpha N_m^{3/2},
+\]
+where $h_{\rm W}$ is absolute logarithmic height. Reduced forms
+give $h\ll N$ by counting the first two coefficients and
+$h_{\rm W}(z)\ll\sqrt N$ by the Fourier expansion below.
+This contradicts the construction. Nonnegativity and $h\ll N$
+also give unbounded means.
+\end{proof}
+
+\subsection{Rational directions on the marked disc}
+Use the preceding scalar $p^2$-Frobenius model and a marked
+parameter $T$ over $\OO_{U_2}$, over $\Z_p$ for the indicated
+prime-field models. Choose a basis $u_0,u_1,u_2$ of $V$ with
+only $du_0$ nonscalar, by elementary column operations.
+For primitive $x\in\Z^3$ with $p\nmid x_0$ write
+$u_x=\sum x_i u_i$, $Q(x)=Q(u_x)$ and $t_i(x)=x_i/x_0$
+for $i=1,2$. As above $N=Q(x)\asymp_e\|x\|_\infty^2$
+for this fixed basis. We claim
+\begin{equation}\label{direction}
+ v_p(T(E(u_x))-T(E(u_y)))=1+\min_{i=1,2}v_p(t_i(x)-t_i(y)).
+\end{equation}
+Indeed congruence of directions modulo $p^{m-1}$ gives
+$u_y\equiv a u_x+b$ there with integers $a,b$, $p\nmid a$.
+Use \eqref{closeu} since $a u_x+b$ lifts on $E(u_x)$.
+Conversely a common truncation modulo $p^m$ lifts the commutator
+with zero differential, so $[u_x,u_y]\in p^{m-1}R$ by
+Lemma~\ref{precision}, also true for zero commutator.
+
+Here $O=\Z_p[u_x]$ is unramified quadratic and
+$R_p^{\rm end}=O\oplus O\Pi$ with $\Pi b=\bar b\Pi$ and
+$v_p(\Pi^2)=1$. Indeed a nonzero trace-zero vector orthogonal
+to the trace-zero line of the field anticommutes with that line.
+Its square cannot have even valuation, since scaling by a field
+element would give a nonscalar square root of one in a division
+algebra. Unit norms are surjective by finite field norms and
+successive residue traces, including at two. Normalize to valuation
+one. The two norm terms have opposite parity of valuation, giving
+the asserted integral decomposition. Writing $u_y=b+c_0\Pi$ gives
+\begin{equation}\label{oddnorm}
+ [u_x,u_y]=(u_x-\bar u_x)c_0\Pi,\qquad
+ v_p(\nrd [u_x,u_y])=1+2v_p(c_0)\quad(c_0\ne0).
+\end{equation}
+The first factor is a unit, so $c_0\in p^{m-1}O$. Comparing
+coordinates modulo scalars and dividing by the first unit proves
+the reverse congruence, hence \eqref{direction}.
+
+At level $m$ the directions $(1,b,c)$ modulo $p^{m-1}$ give
+$p^{2(m-1)}$ distinct marked classes, exhausting the free parameter
+in its residue class. Reduction is compatible, so the inverse limit
+assigns a fixed pair of coordinates in $\Z_p^2$ to each lift over
+$\OO_{U_2}$. Every inert level-zero marked CM lift occurs:
+specialize an order generator, whose differential is nonscalar by
+inertness. Its class is primitive since divisibility by $q\ne p$
+after scalar subtraction would kill all $q$-torsion on reduction,
+hence also in characteristic zero by finite \'etaleness, contradicting
+generation after division by $[q]$. At $p$ use the differential.
+Uniqueness over ramified bases now applies.
+
+For a prime-field model extend the adjusted basis of the saturated
+negative eigenspace above to $V$, adjusting the last differential
+as well. Directions $(1,b,0)$ exhaust the $p^{m-1}$ rational
+marked classes at each level by Frobenius invariance and counting.
+In a nonelliptic disc a rational coarse value has a unique rational
+marking by \eqref{fiber}, so rational CM directions there have last
+coordinate zero. No such inference for arbitrary markings is needed
+in elliptic discs.
+
+\subsection{Sharper counts in Theorem D}
+\begin{proposition}\label{sharp}
+Count individual exceptional roots as in Theorem~\ref{D}, $N\le X$.
+For fixed $p$ and fixed non-CM $\alpha$ of finite local degree,
+the count is $O_{p,\alpha,A}(1+\log\log X)$ for every $A>1$.
+This order is attained along a sequence by transcendental centers.
+
+For fixed global non-CM algebraic $\alpha$ the count is
+$O_{\alpha,A}(1+\log\log X)$ uniformly in $p$ for $A\ge2$,
+even taking the union over places of $F$ above $p$.
+Restricted to any one $d$ the same estimate holds for $A>1$
+with constant independent of $d$. At each good place there is
+at most one root per $D$ even for $A=1$, and it lies in $F_v$.
+\end{proposition}
+\begin{proof}
+Fix a marking $y$ of a supersingular center $\alpha\ne0,1728$.
+Then $d_y=v_p(J'(y))$ is finite by the normal forms in characteristic
+zero. For a same-disc $z$ choose $J(x)=z$ with
+\begin{equation}\label{choosemark}
+ v_p(x-y)\log p\ge R_p(z;\alpha)-2d_y\log p .
+\end{equation}
+Indeed if $s=v_p(z-\alpha)>2d_y$ Hensel gives depth $s-d_y$,
+and otherwise any marking works. Take $x=y$ for equality of values.
+
+Define the model at $y$ over a fixed finite extension and complete
+its maximal unramified extension. Use $e_0,l$ of Lemma~\ref{precision}.
+For distinct roots in the disc take $x_i$ as above,
+$t=\min_i v_p(x_i-y)$ and $n=\lfloor e_0t\rfloor$.
+If $n\ge1$, both specialized generators from Lemma~\ref{marked}
+lift on this fixed model modulo $\varpi^n$. Indeed after a common
+finite extension defining the maps, the models coincide on that
+truncation. The extended ring modulo the power of the original
+uniformizer is finite free faithfully flat over $\OO/\varpi^n$.
+On its tensor square the two pullbacks agree on the special fiber,
+since the reduction of the tensor square modulo its radical is the
+common algebraically closed residue field. Rigidity therefore gives equality
+on the whole tensor square, and flat descent gives the
+claimed lifts. Thus the ramification constant stays fixed.
+
+If $c=[u_1,u_2]\ne0$, its differential is zero. With $P=N_1N_2$,
+\eqref{comm} and \eqref{backbound} give
+\[
+ t\log p\le\tfrac12\log P-\log2+(l+1/e_0)\log p.
+\]
+If $c=0$, the centralizer gives equal fields and
+$t\le v_p(x_1-x_2)$ permits Lemma~\ref{marked}.
+Including $n=0$ and distinct discs yields
+\begin{equation}\label{fixedgap}
+ \min_i R_p(z_i;\alpha)\le\tfrac12\log P+C,\qquad
+ C=(2d_y+l+1/e_0)\log p .
+\end{equation}
+For exceptions ordered by $L_i=\log N_i$, put $H=C/(A-1)$.
+Then $L_2-H>(2A-1)(L_1-H)$. Iterate above $H+1$, restoring
+finitely many smaller roots. Nonintegral centers have no exceptions
+and ordinary non-CM centers use Theorem~\ref{B}. For an ordinary
+CM center instead remove at most the diagonal and use the ordinary
+disc bound $\delta_e\log p/(p-1)$ of Theorem~\ref{C}, with zero
+depth in other discs.
+
+For sharpness take a prime-field model in Theorem~\ref{H}, for
+example $p=5,j_0=0$. Starting sufficiently far out, choose at each
+step either $\lceil(A+1)\log_p N_m\rceil$ or the next integer
+for $b_m$. Then the exponents strictly increase,
+$R_p(z_m;\alpha)>A\log N_m$ and
+$\log N_{m+1}=2(A+1)\log N_m+O(1)$ by quadratic growth.
+At the first differing choice the two limits in $\Z_p$
+differ at the smaller exponent. The directions have coordinate
+$pt$ so \eqref{direction} separates the marked limits.
+By \eqref{fiber} at most $\delta_e$ give one coarse value.
+Removing countably many algebraic values leaves uncountably many
+centers with $\gg_A\log\log X$ exceptions along $X=N_m$.
+
+Now fix global $\alpha$. The finitely many places above excluded
+primes use the fixed-center count. At a good ordinary place two
+exceptions even for $A=1$ contradict Theorem~\ref{C} since
+$\log p/(p-1)<\log3$. At a good supersingular place
+\eqref{layerbound} excludes $p\mid D$ since $N\ge p$ and depth is
+at most $\frac12\log p$. Remaining positive-depth roots are inert
+at level zero in $U_2$, so $n_i=v_p(z_i-\alpha)$ are positive
+integers without assuming $z_i\in F_v$.
+
+For two such distinct roots write $n=\min n_i$. Since $\delta_e=1$,
+their marked models agree modulo $p^n$ over the unramified base.
+The commutator belongs to $p^{n-1}R$ by Lemma~\ref{precision}.
+When nonzero, \eqref{oddnorm} gives norm valuation at least $2n-1$,
+hence $P\ge4p^{2n-1}$ by \eqref{comm}. When zero the same-field
+marked bound gives $P\ge p^{2n}$. In particular
+\begin{equation}\label{uniformgap}
+ P\ge p^{2n-1}.
+\end{equation}
+At $A=2$ two exceptions at the same depth would give $P<p^n$.
+For $N\le p^2$ depths one and two therefore contribute at most
+one each, and depths at least three together at most one since
+$p^4<p^5$. Above $p^2$ consecutive exceptions ordered by size give
+$L_2\ge(2n-1)\log p-L_1>3L_1-\log p>\frac52L_1$.
+This proves the uniform count.
+
+For equal fields put $S=|d|f_1f_2=\sqrt P$. In the noncommuting
+case the trace integer $z$ of \eqref{comm} has parity $S$ and
+$|z|<S$. The positive integers $(S\pm z)/2$ have sum prime to $p$
+and product $\nrd c$. Thus one contains the full $p^{2n-1}$,
+giving $p^n\le p^{2n-1}<S$. Including the commuting case yields
+\begin{equation}\label{fieldgap}
+ n\log p\le\tfrac12\log P .
+\end{equation}
+This gives $L_2>(2A-1)L_1$ for $A>1$ with no shift. For equal
+$D$ it already gives uniqueness for $A=1$. Local conjugacy over
+$F_v$ then gives rationality. Take at most $[F:\Q]$ unions for
+the counts, using the unrestricted estimate at bad places.
+\end{proof}
+
+\begin{remark}
+For $p=2$, $D=-35$, $\alpha=2^{20}/3$ is non-CM by nonintegrality.
+The polynomial $2^{-30}H_{-35}(2^{15}Y)=Y^2+3600Y-125$ has unit
+roots and $1800^2+125\equiv5\bmod8$, so neither lies in $\Q_2$.
+Both depths are $15\log2>2\log35$. Even at the good prime 13
+the roots $-3375,8000$ have valuation of difference from $5/14$
+equal to one and both qualify at $A=6/5$ since $13^5>8^6$.
+The uniform counting threshold is not asserted optimal.
+
+The exclusion of elliptic centers also matters. On the $j=0$
+model at five let $\omega$ have order three and $\pi$ be Frobenius.
+Then $\pi^2=-5$, $\pi\omega=\bar\omega\pi$.
+For $B=5^k$, $1\le a\le B$, $5\nmid a$, set
+$u=a\omega+B(1+2\omega)\pi$. Its differential is nonscalar and
+$Q(u)=3a^2+60B^2\le63B^2$. Removing content in $V$ changes
+neither the fixed point nor the direction since the content is a
+unit at five. Thus $N\le Q(u)$, and comparison with $a\omega$
+in \eqref{closeu} gives marked depth at least $k+1$ from the lift
+with $j=0$. Cubic ramification gives coarse depth at least
+$3(k+1)\log5$. Distinct directions and \eqref{fiber} give at least
+$\varphi(B)/3$ roots, all exceptional for $A=6/5$ and large $k$.
+\end{remark}
+
+\subsection{The resultant over all primes}
+For global non-CM $\alpha$ put $n=[F:\Q]$, $n_v=[F_v:\Q_p]$.
+For each finite place $v\mid p$, choose an embedding
+$\iota_v:F\hookrightarrow\C_p$ inducing $v$ and define
+$R_v(j;\alpha)=R_p(j;\iota_v(\alpha))$ for $j\in\C_p$.
+Set $T_v=\max_i R_v(j_i;\alpha)^+$,
+$U_v=\sum_i R_v(j_i;\alpha)^+$ and $T_p^*=\max_{v\mid p}T_v$,
+where $x^+=\max(x,0)$. Write $g$ for the primitive integral
+minimal polynomial of $\alpha$ with leading coefficient $a>0$.
+
+\begin{theorem}\label{I}
+For any root $z$ of $H_D$,
+\begin{align}
+ \mathcal B_D:=\log|\operatorname{Res}(g,H_D)|
+ &=h\log a+\sum_{\sigma:F\hookrightarrow\C}
+ \log|H_D(\sigma\alpha)|\notag\\
+ &=\sum_{v\ {\rm finite}}n_v U_v
+ \le nh(h_{\rm W}(\alpha)+h_{\rm W}(z)+\log2).\label{budget}
+\end{align}
+For fixed $A>0$, $X\ge3$ and $2\le Y\le P$,
+\begin{equation}\label{badpairs}
+ \#\{(p,D):Y\le p\le P,\ N\le X,\ T_p^*>A\log N\}
+ \ll_{\alpha,A} X^{3/2}\min(1,\log X/\log Y).
+\end{equation}
+At a fixed prime $p\ge5$ and a non-CM center in $\Q_p$ in a
+nonelliptic supersingular disc the pointwise question reduces to
+finite rational approximation exponent in \eqref{rationaldir}.
+Along matched prime-to-$p$ isogenies depth propagates as in
+\eqref{propagate}, with local conjugate return under \eqref{return}.
+\end{theorem}
+\begin{proof}[Proof of the global assertions]
+The resultant is nonzero. At each finite place,
+$U_v=-\log|H_D(\alpha)|_v+h\log^+|\alpha|_v$ by monicity
+and integrality. Gauss norm multiplicativity for $g$ gives
+$\sum_v n_v\log^+|\alpha|_v=\log a$ over finite places.
+The product formula gives \eqref{budget}, counting complex pairs
+twice. Apply the triangle inequality factor by factor and use
+$\sum_i\log^+|j_i|=h h_{\rm W}(z)$ by irreducibility.
+Integrality must be tested place by place, as the two slopes of
+$2X^2-X+2$ at two illustrate.
+
+For $C\ge0$ the exact excess is
+\begin{equation}\label{excess}
+ \sum_v n_v(T_v-C\log N)^+
+ =\mathcal B_D-\sum_v n_v\{U_v-T_v+\min(T_v,C\log N)\},
+\end{equation}
+with finite places understood. For a closest $z_v$,
+$0\le U_v-T_v\le hB_p(D,z_v)$ by \eqref{integral}, with equality
+on the right for $T_v>6\log N$ by \eqref{same} and ultrametricity.
+Taking one worst place per prime only decreases the left side.
+By local norms $n_vU_v$ is a nonnegative integral multiple of
+$\log p$, so
+\begin{equation}\label{cost}
+ \sum_{T_p^*>A\log N}\max(\log p,A\log N)\le\mathcal B_D .
+\end{equation}
+One may charge $(1+\lfloor n_v A\log N/\log p\rfloor)\log p$
+at a maximizing place. For $A\ge6$ apply the exclusions of
+Theorem~\ref{G} first. Away from primes dividing $a$ or the
+discriminant of $g$, simple reduction and Hensel give
+$n_v=[\F_p(\bar\alpha):\F_p]$, at most two for positive
+supersingular depth.
+
+Put $W_D=\sum 1/A$ over primitive reduced forms $[A,B,C]$
+with the boundary convention of Section~\ref{local}.
+Here $|q|=\exp(-\pi\sqrt N/A)<1/200$ since $N\ge3A^2$.
+For $x=1/200$, the Lambert sum for $E_4$ without its factor 240
+is bounded by $x(1+4x+x^2)/(1-x)^5$ by summing cubes, and the
+logarithm of the absolute reciprocal product in $qj$ is at most
+$24x/(1-x)^2$. Thus $|qj|\le100$ and
+\begin{equation}\label{formcost}
+ \mathcal B_D\le n\{h(h_{\rm W}(\alpha)+\log200)
+ +\pi\sqrt N W_D\},\qquad h\le\sqrt{N/3}\,W_D .
+\end{equation}
+For $Z/2<N\le Z$ there are at most $2A+1$ middle coefficients
+and $1+Z/(4A)$ last coefficients per choice. Hence
+\[
+ \sum_{Z/2<N\le Z} W_D
+ \le\sum_{A\le\sqrt Z}(2A+1)(1+Z/(4A))/A\ll Z\log Z.
+\]
+The corresponding sum of $\mathcal B_D$ is
+$O_\alpha(Z^{3/2}\log Z)$. Divide by the block threshold in
+\eqref{cost} and sum geometrically, absorbing the smallest block.
+This proves \eqref{badpairs} without a class number lower bound.
+\end{proof}
+
+\subsection{Normalization and ranges}
+For $s_0=1+1/\log N$ we also have
+\begin{equation}\label{ratio}
+ W_D\ll\log^2 N,\qquad
+ \mathcal B_D\ll_\alpha h\left(1+\log N
+ \frac{L(s_0,\chi_d)}{L(1,\chi_d)}\right).
+\end{equation}
+Indeed the forms give distinct invertible integral ideals
+$\langle A,(-B+\sqrt D)/2\rangle$ of index $A$, distinguished
+at fixed $A$ by $B\bmod2A$. Since $A^{1/\log N}\le e^{1/2}$,
+$W_D$ is bounded by $e^{1/2}$ times the series of all such
+invertible ideals at $s_0$. This series at $s>1$ is
+$\zeta(s)L(s,\chi_d)\prod_{q^l\Vert f}H_q(q^{-s})$, where for
+$\chi=\chi_d(q)$,
+\[
+ H_q(x)=(1-x)(1-\chi x)\sum_{i=0}^{l-1}q^ix^{2i}
+       +q^l(1-\chi/q)x^{2l}.
+\]
+Indeed at content $q^i$, $i<l$, a local generator after division
+is a level $l-i$ unit, giving $q^i$ classes modulo level $l$ units
+and index $q^{2i}$. At content divisible by $q^l$ take arbitrary
+maximal-order integral ideals after division by $q^l$, with unit
+index $q^l(1-\chi/q)$. In the split case use full lattices.
+The maximal-order series has local factor $1/((1-x)(1-\chi x))$.
+
+Now $H_q(1/q)=1-\chi/q$, and the derivative in $s\ge1$ is
+$O((\log q)/q)$ uniformly in $l$ by summing $i/q^i$.
+The product at $s_0$ is bounded by a constant times either
+$\prod_{q\mid f}(1-\chi_d(q)/q)$ or
+$\prod_{q\mid f}(1-\chi_d(q)q^{-s_0})$, since each comparison
+factor is at least $1/2$ and
+$(s_0-1)\sum_{q\mid f}(\log q)/q\le1$.
+The latter removes the conductor factors of $L$, leaving at most
+$\zeta(s_0)\le1+\log N$. For the former, Dirichlet's class number formula and
+\eqref{class} give
+\[
+ h=\frac{w_{d,f}}{\pi}\sqrt N\,L(1,\chi_d)
+ \prod_{q\mid f}(1-\chi_d(q)/q).
+\]
+Substitute in \eqref{formcost} to obtain \eqref{ratio}. For fixed $d$ the ratio is
+bounded by periodic summation and positivity at one. We retain
+it for varying $d$.
+
+For a single $D$, $Y>1$, \eqref{cost} bounds the number of bad
+primes $p\ge Y$ by
+\[
+ \frac{\mathcal B_D}{\max(A\log N,\log Y)}
+ \ll_{\alpha,A}\frac{\sqrt N\log^2 N}{\max(\log N,\log Y)} .
+\]
+With bounded ratio the numerator on the right can be replaced by
+$h\log N$ up to a constant depending on that bound, giving $o(h)$
+if $\log Y/\log N\to\infty$. For all $d$ and $Y=\exp(N^\rho)$,
+$\rho>0$ fixed, Siegel with $\eps=\rho/4$ gives the ineffective
+$O_{\alpha,\rho}(hN^{-\rho/2})$ by absorbing logarithms.
+Finiteness at fixed $D$ follows already from the resultant.
+
+Let $M=M_\alpha(P)$ count primes $p\le P$ having at least one
+integral supersingular place for $\alpha$. For fixed $A>0$,
+if $M\to\infty$ and $X=o(M^{2/3})$, \eqref{badpairs} gives
+$R_p\le A\log N$ at all such places for all $N\le X$ outside
+$o(M)$ of these primes. With all rational primes as denominator
+one may use all places and $X=o((P/\log P)^{2/3})$ by Chebyshev.
+For a different proportion, divide by $M$ times the number of order
+discriminants up to $X$, of order $X$. For $A\ge2$ the bad pair
+fraction is $O_{\alpha,A}((1+\log\log X)/X)$ by
+Proposition~\ref{sharp}, or with dependence only on $A,n$ for
+$A>6$ by Theorem~\ref{D}. None of these statements controls an
+infinite range simultaneously, or prescribes growth of $M$.
+
+For $T_v>6\log N$ the exact local identity is
+\begin{equation}\label{residual}
+ n_v\{T_v+hB_p(D,z_v)\}
+ =\mathcal B_D-\sum_{w\ne v}n_w U_w .
+\end{equation}
+For integral rational $\alpha$ one has
+$|H_D(\alpha)|_p\ge |H_D(\alpha)|_\infty^{-1}$.
+An archimedean lower bound gives no upper bound on concentration,
+and Theorem~\ref{E} gives no lower bound for the other places.
+For $0<\mu<1$, $\log p\ge(\mathcal B_D/h)^{1/\mu}$ suffices
+for $U_v\le h(\log p)^\mu$, and $\log p>\mathcal B_D$ forces zero.
+For $c>0,Y>1$ the local norm argument gives
+\begin{equation}\label{meanpairs}
+ \#\{p\ge Y:\exists v\mid p,\ U_v>ch(\log p)^\mu\}
+ \le\frac{\mathcal B_D}{\max(\log Y,ch(\log Y)^\mu)} .
+\end{equation}
+At $Y=2$ this is $O_{\alpha,d,c,\mu}(\log N)$ for fixed $d$
+and $O_{\alpha,c,\mu,\eps}(N^\eps)$ in general by Siegel.
+If $c(\log2)^\mu>C_E^{\rm av}$ the remark after \eqref{E2}
+applied separately at each of at most $n$ places per prime bounds
+the number of these pairs for $p\le P,N\le X$ in the form
+\[
+ \#\{\text{such pairs}\}\ll_{\alpha,c,\mu,\eps}
+ \min\{X^{1+\eps},\pi(P)(1+\log^* X)\}.
+\]
+Even an upper bound of order $h\log N$ for the total allows,
+as abstract nonnegative masses, $\lfloor h\log N/\log p\rfloor
+\log p$ at a single degree-one place and zero elsewhere.
+This illustrates the limitation of the inequalities alone.
+
+\subsection{Fixed-prime approximation in Theorem I}
+Suppose $p\ge5$ and non-CM $\alpha\in\Q_p$ reduces to a
+supersingular value other than $0,1728$. Write $\theta$ for its
+single marked coordinate from \eqref{direction}. For primitive
+$(a,b)$, $p\nmid a$, use the root from $(a,b,0)$. Then
+\begin{equation}\label{rationaldir}
+ R_p(z(a,b);\alpha)=(1+v_p(\theta-b/a))\log p,\qquad
+ N=Q(a,b,0)\asymp_e\max(|a|,|b|)^2 .
+\end{equation}
+Indeed $J$ is isometric here. Rational $\theta$ would give a CM
+lift by clearing denominators. Reduced fractions with $p\mid a$
+cannot approximate positively. Thus the fixed-prime pointwise bound
+is equivalent to
+\[
+ v_p(\theta-b/a)\log p\ll_{p,\alpha}1+\log\max(|a|,|b|).
+\]
+The fixed-prime mean bound $S_p\ll_{p,\alpha}h$ is equivalent to
+replacing the right side by $O_{p,\alpha}(h(-Q(a,b,0)))$ for
+$p\nmid a$. Indeed \eqref{layerbound} handles the other
+supersingular layers, outside roots use Theorem~\ref{G}, and
+different discs give zero. Use nonnegativity in one direction
+and \eqref{integral} with $\log N\ll h$ in the other.
+
+For a two-coordinate marked center, one algebraic irrational
+coordinate suffices for logarithmic depth at inert level zero:
+\[
+ v_p(\theta_i-x_i/x_0)\log p\le
+ [\Q(\theta_i):\Q](h_{\rm W}(\theta_i)+\log\|x\|_\infty+\log2)
+\]
+by the product formula. All rational coordinates give CM by
+primitivity after clearing denominators. Apply the test to every
+marked inverse image in $\OO_{U_2}$ for a coarse bound by
+\eqref{fiber}. Other inverse images have positive distance from
+this compact set.
+
+Global algebraicity of $j$ has not been shown to imply algebraicity
+or finite approximation exponent of these coordinates. The original
+approximants have unbounded degrees and the coefficient vectors of
+$H_D$ have varying dimension. Reduction modulo $g$ still allows
+large remainder heights, and taking powers scales both local
+vanishing and height cost. The inverse limit supplies no expression
+as a linear form in logarithms of controlled algebraic numbers.
+In particular these reductions give neither a general fixed-prime
+$o(h\log N)$ estimate nor the uniform dependence required by Wang.
+
+\subsection{Matching isogenies and local conjugate return}
+Let $\ell\ne p$ be prime, $\alpha$ integral non-CM and $z$ a
+same-disc CM root. For $\Phi_\ell(z,z')=0$, monicity and integrality
+of the modular polynomial give, counting multiplicity,
+\[
+ \sum_{\Phi_\ell(\alpha,\alpha')=0}R_p(z';\alpha')
+ =v_p(\Phi_\ell(\alpha,z'))\log p\ge R_p(z;\alpha).
+\]
+Indeed the difference of evaluations is divisible by $\alpha-z$.
+All targets are integral, so one retains at least $1/(\ell+1)$
+of the depth. For individual branches retain the special cyclic
+subgroup. It lifts uniquely by finite \'etaleness. Quotient with
+the induced target marking and the dual operation are inverse
+on deformations by $[\ell]$. Both maps are integral power series,
+so marked distances are preserved along every finite prime-to-$p$
+chain. This works even at repeated targets, for instance
+$\Phi_2(-3375,Y)=(Y+3375)^2(Y-16581375)$.
+
+Fix $y$ above $\alpha$ and choose $x$ once by \eqref{choosemark}.
+Then for every matched chain with endpoints $z',\alpha'$,
+\begin{equation}\label{propagate}
+ R_p(z';\alpha')\ge R_p(z;\alpha)-C_{\alpha,p},
+ \qquad C_{\alpha,p}=2\max_{J(y)=\alpha}d_y\log p ,
+\end{equation}
+since the target coarse map is integral. The loss is independent
+of length. Choosing a nearest marking by \eqref{fiber} instead gives
+at least $R_p(z;\alpha)/\delta_e$. For a fixed chain let $d'$ be
+the derivative valuation at the chosen target marking of $\alpha'$.
+Only locally, for $t=v_p(x-y)>\max(d_y,d')$, Taylor expansion gives
+\[
+ R_p(z';\alpha')-R_p(z;\alpha)=(d'-d_y)\log p .
+\]
+This is an isometry throughout when both residue discs are unbranched.
+
+To see the need for the neighborhood take $p=31,\ell=2$ on
+$X_0(2)$, where substitution in $\Phi_2$ gives
+\[
+ X(t)=(t+16)^3/t,\quad Y(t)=(t+256)^3/t^2,\quad
+ Y(t)-1728=(t-512)^2(t+64)/t^2 .
+\]
+Here $X(512)=287496\equiv2$, $1728\equiv23\bmod31$.
+The target is supersingular since $31\equiv3\bmod4$, hence so
+is the source. The source derivative is a unit, so the disc
+$t\equiv512$ parametrizes one fixed branch isometrically.
+Take $a=543$, $\alpha=X(a)$ nonintegral over $\Z$ and
+$\alpha'=Y(a)$. Clearing the divided difference gives
+\[
+ t^2a^2\frac{Y(t)-Y(a)}{t-a}
+ =a^2t^2-(196608a+2^{24})t-2^{24}a .
+\]
+The simple root $512$ modulo 31 lifts to $b$ with $v_p(b-a)=1$
+since $v_p(Y'(a))=1$. For $v_p(t-b)=m>1$ the source difference
+from $X(a)$ has valuation one and the target difference from $Y(a)$
+has valuation $m+1$. Rational directions are dense by
+\eqref{direction}, so each such annulus admits a CM source.
+This rules out a reverse additive estimate over the whole branch.
+
+For one edge write $s=v_\ell(f)$. At positive level one subgroup
+ascends and $\ell$ descend. Indeed in a local lattice with basis
+$1,\ell^s\omega_d$ for an integral basis $1,\omega_d$ of the
+maximal order, the index-$\ell$ lattice generated by
+$\ell,\ell^s\omega_d$ ascends after rescaling. The others have
+first generator $1+a\ell^s\omega_d$ a unit and second generator
+$\ell^{s+1}\omega_d$, giving level $s+1$ after division by the
+first. At level zero the stable lines number $1+\chi_d(\ell)$
+by the split, ramified or inert algebra modulo $\ell$. The other
+lines are generated by units and descend. This counts subgroups
+also at two and for extra automorphisms. Thus $N'\le\ell^2N$.
+
+Suppose $\alpha'=\sigma\alpha$ for $\sigma\in G_{\Q_p}$ at the
+chosen place, as for a Q-curve with this local conjugacy. Then
+\begin{equation}\label{return}
+ R_p(z;\alpha)>C_{\alpha,p}+3\log(4\ell^2N^2)
+ \quad\Longrightarrow\quad z'=\sigma z .
+\end{equation}
+Otherwise \eqref{propagate} and the distance of $\sigma z$ to
+$\alpha'$ contradict \eqref{global}. Return forces a horizontal
+edge, hence $\ell\nmid f$ and $\chi_d(\ell)\ne-1$.
+When horizontal edges are excluded this gives
+$6\log N+O_{\alpha,p,\ell}(1)$ and the fixed-prime mean bound by
+\eqref{integral} and $\log N\ll h$. With unbranched source the
+loss vanishes, giving uniformity for fixed $\ell$ on this family.
+
+Assume now both $z'=\sigma z$ and $\sigma|_K\ne1$, with residue
+action the $a$th arithmetic Frobenius power. Then
+\begin{equation}\label{returnsign}
+ \left(\frac{-\ell p^a}{q}\right)=1
+ \qquad(q\mid D,\ q\text{ odd prime},\ q\nmid p\ell).
+\end{equation}
+Indeed identify the target of the geometric isogeny $\psi$ with
+the conjugate curve. The composite $\widehat\psi\circ\sigma$ on
+$q$-torsion reverses $\sqrt D$ by differential identification of
+CM and has determinant $\ell p^a$ by the Weil pairing. Apply the
+Jordan calculation of \eqref{torsionsign}. At a prime inert in
+both the quadratic center field and $K$, a conjugate edge allows
+$a=1$. For fixed $p,\ell$ the nonprincipal quadratic character
+of $\Q(\sqrt{-\ell p})$ then leaves a density-zero set of possible
+return discriminants by the same sieve.
+
+Local conjugacy alone does not imply \eqref{returnsign}. At 13
+take $S=128+2\cdot13^4/3$, $t^2-St+4096=0$.
+The discriminant divided by $13^4$ is a nonsquare unit, so
+Frobenius exchanges the roots and $Y(t)=X(4096/t)$.
+The trace $S^2+49S-6656$ is nonintegral and
+$v_{13}(X(t)-8000)=2$ by substitution. For $D=-11$ the root
+$-32768$ has depth $\log13$, yet $(-11/13)=(-26/11)=-1$.
+
+Finally the non-CM isogeny tree here uses a single fixed prime
+$\ell$. Two cyclic maps to one target are rational multiples since
+composition with a dual gives an integer endomorphism. Clearing
+coprime coefficients, a prime dividing either would force a cyclic
+kernel to contain full torsion at that prime. Thus they differ
+only by sign after identifying targets. A path has cyclic composite
+kernel exactly when it never immediately reverses an edge:
+at the first failure the preceding cyclic composite sends the
+source $\ell$-torsion onto the dual kernel of its last edge,
+so killing that line is precisely reversal. Conversely a reversal
+introduces $[\ell]$. For different primes commuting quotient squares
+preclude this tree argument.
+
 \appendix
 \section{Route B and an alternative height estimate}\label{alternative}
 \subsection{Qualitative sparsity and the truncated average}
@@ -2078,7 +2960,7 @@ batch lower bound. Losing at most $n_F$ rows preserves the
 estimates for both integer and prime conductors.
 
 \section{Independent computational checks}\label{checks}
-All five supplementary verification scripts in \texttt{scripts/} use only the Python
+All six supplementary verification scripts in \texttt{scripts/} use only the Python
 standard library. Run each with \texttt{python -B} and assertions
 enabled. These finite checks illustrate the normalizations and
 possible failures of stronger statements. The proofs do not rely
@@ -2194,6 +3076,26 @@ with multiplicities. The script checks 2430 local projections and
 $H_D'(z)^2=\mathrm{disc}(H_D)$ in the quadratic case. These finite
 comparisons give no numerical value for $C_E$.
 
+\subsection{Local degrees, marked lifts and thresholds}
+The supplementary program for Section~\ref{new}, \texttt{verify\_v4\_\allowbreak local\_\allowbreak and\_\allowbreak thresholds.py},
+reconstructs class polynomials with integer balls for the Fourier
+series. For the tail use the positive majorant of \eqref{formcost}
+at radius $1/10$, less than $10^{12}$ for $qj$, and Cauchy's
+bound at $|q|<1/200$ through degree 420. It tests 505 local
+samples, 23 single-slope irreducibility witnesses and 17 Katz
+polygons. At two it distinguishes $-20$ from $-84$ despite equal
+relative local degree two, testing quadratic factors modulo 16
+after translation and scaling in the quartic case.
+It checks elliptic residues at two, three, five and seven, ten
+quadratic lifts at 37, nested finite prefixes, resultant and Euler
+factor bounds, commutator norms and 867 same-disc pairs including
+46 with equal field. The examples at 23, 31 and two test respectively
+an off-disc lift, the two neighborhoods on a fixed isogeny branch
+and failure of uniqueness at a bad prime. At 31 the test uses
+rational parameters, with CM density proved separately. These
+finite tests do not establish deformation theory, transcendence
+or asymptotic estimates.
+
 \begin{thebibliography}{99}
 \bibitem{BHK}
 Y. Bilu, P. Habegger and L. K\"uhne,
@@ -2278,6 +3180,11 @@ in Math. \textbf{868}, Springer, 1981, 138--202.
 \bibitem{KM}
 N. M. Katz and B. Mazur, \emph{Arithmetic Moduli of Elliptic Curves},
 Ann. of Math. Stud. \textbf{108}, Princeton Univ. Press, 1985.
+
+\bibitem{LLO}
+J. Li, S. Li and Y. Ouyang,
+\emph{Factorization of Hilbert class polynomials over prime fields},
+\href{https://arxiv.org/abs/2108.00168v2}{arXiv:2108.00168v2} (2021).
 
 \bibitem{Lombardo}
 D. Lombardo, \emph{Bounds for Serre's open image theorem for

@@ -22,5 +22,5 @@ jobs:
             fi
           done
           node scripts/ascii-pdf.mjs
-      - name: Verify all files and run the five computations
+      - name: Verify all files and run the six computations
         run: node .github/check.mjs --compare-head
