@@ -8,7 +8,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Uniform p-adic Separation of Singular Moduli, Truncated Orbit Averages, and Lower Bounds for Primes with Prescribed CM in Reduction';
-const version = '3.0.0';
+const version = '3.0.1';
 const date = 'December 27, 2026';
 const author = 'omoriray';
 

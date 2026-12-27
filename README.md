@@ -2,11 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25656611.svg)](https://doi.org/10.5281/zenodo.25656611)
 
-Paper 5, version 3.0.0, December 27, 2026.
+Paper 5, version 3.0.1, December 27, 2026.
 
 **Sole responsible author** omoriray
 
-The v3.0.0 release candidate uses the [concept DOI](https://doi.org/10.5281/zenodo.25656611).
+The v3.0.1 release candidate uses the [concept DOI](https://doi.org/10.5281/zenodo.25656611).
 The [v1.0.0 record](https://doi.org/10.5281/zenodo.25656612) remains available.
 
 **Methodology and AI Assistance Disclosure** appears in

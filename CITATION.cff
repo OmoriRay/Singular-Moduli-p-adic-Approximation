@@ -3,7 +3,7 @@ message: "Please cite this preprint using the author and version below."
 title: "Uniform p-adic Separation of Singular Moduli, Truncated Orbit Averages, and Lower Bounds for Primes with Prescribed CM in Reduction"
 authors:
   - name: "omoriray"
-version: "3.0.0"
+version: "3.0.1"
 date-released: "2026-12-27"
 keywords:
   - "singular moduli"
@@ -26,4 +26,4 @@ preferred-citation:
     - name: "omoriray"
   year: 2026
   month: 12
-  notes: "Paper 5, preprint v3.0.0, December 27, 2026."
+  notes: "Paper 5, preprint v3.0.1, December 27, 2026."
