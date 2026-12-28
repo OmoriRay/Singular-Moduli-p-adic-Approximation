@@ -8,8 +8,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Uniform p-adic Separation of Singular Moduli, Truncated Orbit Averages, and Lower Bounds for Primes with Prescribed CM in Reduction';
-const version = '4.0.0';
-const date = 'December 27, 2026';
+const version = '4.1.0';
+const date = 'December 29, 2026';
 const author = 'omoriray';
 
 function checkTree(dir) {
@@ -57,14 +57,15 @@ function checkPaper(path) {
   assert.deepEqual(refs.filter(k => !labels.includes(k)), [], 'Undefined references in ' + path);
   assert.deepEqual(cites.filter(k => !keys.includes(k)), [], 'Missing citations in ' + path);
   assert.deepEqual(keys.filter(k => !cites.includes(k)), [], 'Uncited entries in ' + path);
-  assert.equal(matches(/\\begin\{(theorem)\}/g).length, 9);
-  assert.deepEqual(matches(/\\begin\{theorem\}\\label\{([A-Z])\}/g), ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']);
+  assert.equal(matches(/\\begin\{(theorem)\}/g).length, 8);
+  assert.deepEqual(matches(/\\begin\{theorem\}\\label\{([A-Z])\}/g), ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']);
   assert.deepEqual(matches(/pdftitle=\{([^}]*)\}/g), [title]);
   const titles = matches(/\\title(?:\[[^\]]*\])?\{([^}]*)\}/g);
   assert.deepEqual(titles.map(t => t.replace('$p$', 'p').replaceAll('\n', ' ')), [title]);
   assert.deepEqual(matches(/\\date\{([^}]*)\}/g), [date + ' (v' + version + ')']);
   assert.deepEqual(matches(/pdfauthor=\{([^}]*)\}/g), [author]);
   assert.deepEqual(matches(/\\author\{([^}]*)\}/g), [author]);
+  assert.deepEqual(matches(/\\begin\{proposition\}\\label\{([^}]+)\}/g), ['sharp', 'resultant']);
   const pdf = path.replace(/\.tex$/, '.pdf');
   const rebuilt = pages(read(pdf), author);
   if (process.argv.includes('--compare-head')) {
@@ -111,7 +112,7 @@ assert.deepEqual(cff.match(/^ *title:.*$/gm), ['title: "' + title + '"', '  titl
 assert.deepEqual(cff.match(/^ *version:.*$/gm), ['version: "' + version + '"']);
 assert.deepEqual(cff.match(/^ *notes:.*$/gm), ['  notes: "Paper 5, preprint v' + version + ', ' + date + '."']);
 assert.deepEqual(cff.match(/^ *authors:\n(?: +- .*\n)+/gm),
-  ['authors:\n  - name: "' + author + '"\n', '  authors:\n    - name: "' + author + '"\n']);
+  ['authors:\n  - family-names: "' + author + '"\n', '  authors:\n    - family-names: "' + author + '"\n']);
 console.log('ASCII, metadata and edition sync passed');
 
 for (const file of ['verify_cm_separation.py', 'verify_round2b.py', 'verify_round3_audit.py', 'verify_v2_upgrades.py',

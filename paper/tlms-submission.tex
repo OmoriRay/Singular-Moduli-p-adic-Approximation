@@ -38,7 +38,7 @@ Truncated Orbit Averages, and Lower Bounds for Primes with Prescribed CM in Redu
 \author{omoriray}
 % \address{[Institution and postal address]}
 % \email{[Corresponding author's email]}
-\date{December 27, 2026 (v4.0.0)}
+\date{December 29, 2026 (v4.1.0)}
 \subjclass[2020]{Primary 11G15, 11J61; Secondary 11F37, 11G05, 11R52}
 \keywords{Singular moduli, $p$-adic approximation, complex multiplication,
 supersingular primes, Brandt matrices, ternary quadratic forms, modular $S$-units}
@@ -109,9 +109,8 @@ not split in $K$. Theorem~\ref{A} counts the two types together.
 For $F=\Q$ put $U_f=|\Num H_{df^2}(j_E)|$, taking the reduced
 numerator of the class polynomial value. Elkies \cite{Elk87}
 proved infinitude of supersingular primes over $\Q$.
-To impose the additional field condition we give a separate result.
 
-\begin{proposition}\label{density}
+\begin{remark}[Prime conductors]
 Suppose that for some fixed $Y_0$ the primes $\ell$ for which
 every prime divisor $p>Y_0$ of $U_\ell$ is good supersingular
 for $E$ have positive upper relative density among primes. Then
@@ -119,20 +118,13 @@ for $E$ have positive upper relative density among primes. Then
  \widetilde\pi^{\ssup}_{E/\Q}(x,K)\gg_{E,K}
  \frac{\log x}{(\log\log x)^2}\quad\text{for infinitely many }x .
 \end{equation}
-\end{proposition}
-Here density uses the limsup of the counting ratio to $\pi(Z)$.
-One may fix the least positive integer cutoff giving positive
-density, so the implied constant depends only on $E,K$.
-
-The companion preprint
-\href{https://github.com/OmoriRay/Supersingular-Primes-Quadratic-Splitting}{\emph{Lower Bounds for Supersingular Primes with Prescribed Quadratic Splitting}}
-(\href{https://doi.org/10.5281/zenodo.25675135}{DOI: 10.5281/zenodo.25675135})
-uses an independent ring-class norm and genus-field method to obtain
-a supersingular bound without the positive upper density hypothesis
-of Proposition~\ref{density}.
-For $E/\Q$ it gives at least
-$\exp(c\log\log x/(\log\log\log x)^2)$ supersingular primes inert
-in $K$ for all sufficiently large $x$, a weaker rate than \eqref{D1}.
+Take the least such positive integer cutoff to fix the implied
+constant. Without this density hypothesis, the companion
+\href{https://doi.org/10.5281/zenodo.25675135}{\emph{Lower Bounds for Supersingular Primes with Prescribed Quadratic Splitting}}
+(v5.0.0, Theorem A) gives at least
+$\exp(c\log\log x/(\log\log\log x)^2)$ good supersingular primes
+inert in $K$ for all sufficiently large $x$ over $\Q$.
+\end{remark}
 
 Wang \cite[Proposition 4.4 and Theorem 4.3]{Wang} treats
 $K=\Q(\sqrt{-\Delta})$ for squarefree $\Delta\equiv7\bmod8$,
@@ -198,8 +190,13 @@ and large prime divisors.
 Section~\ref{new} sharpens the counts in Theorem~\ref{D}.
 Theorem~\ref{G} excludes high conductor layers and screens level
 zero. Theorem~\ref{H} shows why finite local degree alone cannot
-control the closest root. Theorem~\ref{I} relates the global
+control the closest root. Proposition~\ref{resultant} relates the global
 resultant to local approximation and isogeny propagation.
+For pointwise estimates in special families and moments of full
+orbit sums over discriminants see the companion
+\href{https://github.com/OmoriRay/G-Functions-p-adic-Singular-Moduli}{\emph{Pointwise $p$-adic Approximation of Singular Moduli via $G$-Functions,
+Full Orbit Averages, and Sharp Thresholds for Transcendental Local Centers}}
+(v4.0.0, Theorems A and C).
 
 We use the main theorem of complex multiplication, the ideal and
 binary form descriptions of CM and the ring class number formula
@@ -416,6 +413,16 @@ contradicts minimality. Finally $\log p/(p-1)\le\log2<\tfrac12\log P$.
 \end{proof}
 
 \subsection{The two wild discs}
+Charles \cite[Propositions 5.4, 5.11 and Corollary 5.12]{Charles}
+studies the filtration of endomorphisms of supersingular lifts
+and bounds congruences for curves with self-isogenies satisfying
+his condition (P). Campagna \cite[Theorem 3.1]{Campagna} gives
+explicit valuation bounds for distinct discriminants when the
+prime avoids the anchor discriminant and the anchor admits good
+reduction at a place of residue degree one. Theorem~\ref{C}
+requires no such local hypotheses and covers conjugates of the
+same discriminant, arbitrary conductors and $p=2,3$.
+
 \begin{theorem}\label{C}
 For distinct singular moduli $j_1,j_2$, including conjugates, put
 $P=N_1N_2$. For every prime $p$,
@@ -643,7 +650,9 @@ of length at most $C_L\sqrt f$ in place of a shortest one gives
  \le\sum_{r\mid f}r\sum_{\substack{w\in rL\\0<|w|\le C_L\sqrt f}}|w|^{-2}
  \ll_L\log(2f)\sum_{r\mid f}r^{-1}
 \]
-by dyadic annuli. Thus \eqref{sum} and \eqref{size} give fixed
+since $r\mid m$ means $w\in rL$, and writing $w=ru$ gives
+$|w|^{-2}=r^{-2}|u|^{-2}$. Dyadic annuli in $L$ contribute
+$O_L(\log(2f))$ before this scaling. Thus \eqref{sum} and \eqref{size} give fixed
 $L_F>0$, $C_F\ge1$ depending on $E,F,K$ with
 \begin{equation}\label{F5}
  L_F X\log X\le\log U_f\le C_F X\log X\qquad(f\in\mathcal B).
@@ -964,7 +973,7 @@ Consequently
 \end{proof}
 
 \subsection{Prime conductors}
-\begin{proof}[Proof of Proposition~\ref{density}]
+\begin{proof}[Proof of \eqref{D1} under the density hypothesis]
 Choose $\eta>0$ below the upper relative density and an integer
 $C>4/\eta$. Infinitely often at least $\eta\pi(Z)$ primes up to
 $Z$ qualify. By the prime number theorem at least half that many
@@ -994,7 +1003,7 @@ $X/\log X\asymp\log x/(\log\log x)^2$.
 \section{A truncated orbit average}\label{average}
 \subsection{The derivative at one root}
 \begin{theorem}\label{E}
-Let $\kappa=10^{-6}$. Uniformly in $p,D$ and every root $z$ of
+Let $\kappa=10^{-4}$. Uniformly in $p,D$ and every root $z$ of
 $H_D$,
 \begin{equation}\label{derivative}
  B_p(D,z):=\frac{\log p}{h(D)}v_p(H_D'(z))
@@ -1170,6 +1179,11 @@ $n=5$ with a common factor. Taking $\eps=1/1000$ gives
 \end{equation}
 
 \begin{remark}[An independent route to \eqref{duke}]
+The Hessian of an integral ternary quadratic form has even
+diagonal, so modulo two it is alternating (skew-symmetric with
+zero diagonal). Its odd size forces $2\mid D_Q$, hence
+$4\mid 2D_Q$. Duke's determinant is exactly $D_Q$, equal to
+$2^3$ times the determinant of the symmetric matrix of $Q$.
 By Siegel's genus theorem \cite{Genus} the difference of theta
 series $g=\theta_Q-\theta_{\gen(Q)}$ is cuspidal of weight $3/2$,
 real character and level $\mathcal N\mid2D_Q$. Packing balls of
@@ -1389,9 +1403,9 @@ This uses positivity of the output measure only for the character
 estimate. The inverted operator itself need not be positive.
 
 \subsection{Truncation and large primes}\label{ranges}
-Take $\theta=1/20000$. We prove
+Take $\theta=1/2500$. We prove
 \begin{align}
- (u_f)_e&\ll p^{-1} &&(p\le N^\theta),\label{shallow}\\
+ (u_f)_e&\ll p^{-1} &&(p\le N^{1/1000}),\label{shallow}\\
  \mu_f(\omega)&\ll(pL_r)^{-1/2}
  &&(r\ge1,\ p^{r+1}\le N^\theta).\label{deep}
 \end{align}
@@ -1399,14 +1413,16 @@ The range in \eqref{shallow} is essential. For $D=-3$ and
 inert $p\equiv2\bmod3$ tending to infinity, the only occupied
 disc always has mass one.
 
-In either indicated range $pL_r\ll N^{2\theta}$.
-If $f\ge N^{1/4}$, the error in \eqref{transfer} is
-$O(N^{-1/12})\ll(pL_r)^{-1}$. Otherwise $|d|>N^{1/2}$
-and the error in \eqref{fundstate} is
-$O(N^{60\theta-1/80})=O(N^{-0.0095})$. Thus the initial
-density is bounded by \eqref{mass} and \eqref{transfer} gives
-\eqref{deep}. To retain the full power at level zero use
-\eqref{initial}. Detailed balance makes $B(m)^t/\sigma_1(m)$
+For \eqref{deep}, $pL_r\ll N^{2\theta}$. If $f\ge N^{1/400}$,
+the error in \eqref{transfer} is $O(N^{-1/1200})\ll(pL_r)^{-1}$.
+Otherwise $|d|>N^{199/200}$ and the error in \eqref{fundstate}
+is $O(N^{60\theta-199/8000})=O(N^{-7/8000})$, again
+$O((pL_r)^{-1})$. Hence \eqref{mass} bounds the initial density
+and \eqref{transfer} gives \eqref{deep}.
+
+For \eqref{shallow}, if $f\ge N^{1/400}$, use \eqref{composite}
+with $\eps=1/12$ for an error $O(N^{-1/960})$. Otherwise
+use \eqref{initial}. Detailed balance makes $B(m)^t/\sigma_1(m)$
 a contraction in $\max_e |z_e|/s_e$. The sum of absolute
 coefficients of these normalized operators in \eqref{operator}
 is bounded by
@@ -1416,10 +1432,10 @@ is bounded by
 by summing $|\rho(a)|/a$ and bounding $\sigma_1(m)/m$.
 The operator fixes $s$. The initial relative error is
 $O(p^{21}|d|^{-1/40})$, still bounded after multiplication by
-$f^{1/1000}$ in this range. This proves \eqref{shallow}.
+$f^{1/1000}$ since $21/1000+1/400000<199/8000$. This proves \eqref{shallow}.
 
-If $p\le N^{\theta/10}$, let
-$R=\lfloor\theta\log N/\log p\rfloor-1\ge9$.
+If $p\le N^{\theta/4}$, let
+$R=\lfloor\theta\log N/\log p\rfloor-1\ge3$.
 In \eqref{integral} split at multiples of $2\delta_e$.
 For the first three intervals use \eqref{shallow} (the endpoint
 zero has measure zero). On the interval starting at $2\delta_e r$
@@ -1429,10 +1445,13 @@ $O(\log p/p)$. Beyond $2\delta_e R$ use the level $R$ proportion
 and the length bound \eqref{same}. The tail is
 \[
  \ll p^{-R+3/2}\log N
- \ll N^{-\theta}p^{7/2}\log N\ll N^{-\theta/2}\log N .
+ \ll N^{-\theta(R-3/2)/(R+2)}\log N\ll N^{-\kappa}\log N ,
 \]
+since $N^\theta<p^{R+2}$ and $(R-3/2)/(R+2)\ge3/10$.
 
-Now suppose $p>N^{\theta/10}$. We need only consider $m_e>1$.
+For $N^{\theta/4}<p\le N^\theta$, \eqref{shallow} and
+\eqref{crude} give $O(N^{-\kappa}\log N)$ directly.
+Now suppose $p>N^\theta$. We need only consider $m_e>1$.
 If ramified, $p\mid d$. If inert, the same fixed point argument
 as in Lemma~\ref{collision} shows that commuting images would
 give the same local unramified quadratic maximal order and hence
@@ -1442,7 +1461,13 @@ We can thus assume $p\le N$. We claim
 \begin{equation}\label{slicing}
  m_e/h\ll_\eps N^\eps(p^{-1/3}+N^{-1/2}).
 \end{equation}
-In norm Euclidean space $L_e$ has covolume $\asymp p$.
+In the Euclidean metric of the norm, $R_e$ has covolume $p/4$
+since its Gram matrix is half the trace pairing with conjugation.
+Reduced trace maps onto $\Z$ (locally use matrix trace or the
+unramified quadratic suborder at $p$). Thus $\Z\oplus R_e^0$
+has index two and the scalar generator has length one.
+Consequently $R_e^0$ has covolume $p/2$, attained by $L_e$ for
+even $d$, and $p/2\le\operatorname{covol}(L_e)\le4p$.
 Its successive minima $\lambda_1\le\lambda_2\le\lambda_3$ are
 at least one and have product $\asymp p$ by Minkowski's second
 theorem. The saturated plane lattice spanned over the reals by
@@ -1470,8 +1495,8 @@ $\Q(\sqrt{-H})$. Counting ideals and then units gives at most
 $6\tau(m)\ll_\eps N^\eps$ possibilities. Multiply by the number
 of layers and at most two lifts per vector. Dividing by
 $h\gg_\eps N^{1/2-\eps}$ from Siegel and \eqref{class}, and
-renaming the loss, proves \eqref{slicing}. Take $\eps=1/3000000$.
-The exponent $-1/600000+1/3000000$ is below $-10^{-6}$, so
+renaming the loss, proves \eqref{slicing}. Take $\eps=1/40000$.
+Since $\theta/3-\eps=13/120000>\kappa$,
 \eqref{crude} finishes the proof for $p\nmid f$.
 \end{proof}
 
@@ -1653,6 +1678,23 @@ $p^{-k}N_0^{-\kappa}\le N^{-\kappa}$, Lemma~\ref{transport}
 and Lemma~\ref{positive} prove \eqref{derivative} at every
 supersingular level. The ordinary case was proved above.
 \end{proof}
+
+\begin{remark}[Sharp order of the prime term]
+For $D=-4\ell^2$ with $\ell\ne p$ prime and $p\equiv3\bmod4$,
+every anchor satisfies
+\[
+ B_p(D,z)\ge\left(\frac{12}{p-1}-O(\ell^{-1/2})\right)\log p .
+\]
+Indeed the $\ell$-isogenies from $j=1728$ giving these roots
+lift over $W$ since the kernels are finite \'etale and the source
+has good reduction there. All markings thus have parameters in
+$W$. In the disc of $z$ every factor in \eqref{fiber} for a
+different root has valuation at least one, including at three.
+Hence $B_p(D,z)/\log p\ge\delta_e(m_e-1)/h$.
+Now $h=(\ell-\chi_{-4}(\ell))/2$ and \eqref{prime} gives
+$m_e/h=s_e+O(\ell^{-1/2})$ with $\delta_e s_e=12/(p-1)$.
+Letting $\ell$ grow first and then $p$ proves optimality in order.
+\end{remark}
 
 \subsection{Exceptional class polynomial values}
 \begin{corollary}[Iterated-logarithm bound]\label{iterated}
@@ -1879,7 +1921,7 @@ first bound of \eqref{derivative}.
 \begin{corollary}\label{movingF}
 With the choices in Theorem~\ref{F} and its proof, take
 \[
- 0<\eta<\min\{10^{-6},\Delta/(md_k C_E)\},\qquad
+ 0<\eta<\min\{10^{-4},\Delta/(md_k C_E)\},\qquad
  Y=T^\eta,\qquad S_Y=\{p:p\le Y\}.
 \]
 For all sufficiently large $T$, apart from at most
@@ -1890,7 +1932,9 @@ every admissible $t$ satisfies
  P^+\bigl(\mathrm N\mathfrak n_L(w(t))\bigr)>Y .
 \]
 Here $L$ is any number field containing the value. If $\beta$ is CM
-there are no exceptions for large $T$. If $w$ has no interior pole,
+there are no exceptions for large $T$. For non-CM $\beta$ one
+may take $\eta=1/1000$ independently of $C_E$, with only
+$O_\beta(Y^{3/4})$ exceptions if $\beta\in\Q$. If $w$ has no interior pole,
 one may replace the ideal norm by $|\Num N_{L/\Q}(w(t))|$.
 \end{corollary}
 \begin{proof}
@@ -1898,15 +1942,43 @@ Fix $A>6$. For each $p\le Y$ and each distinct image of $\beta$,
 Theorem~\ref{D} allows at most one discriminant with a root of
 depth greater than $A\log N$, since $2T\le T^{A/3-1}/4$ eventually.
 For CM centers \eqref{global} rules out such depths directly.
-For all remaining discriminants, \eqref{integral} gives
+For rational non-CM $\beta$, discard finitely many bad primes
+from consideration at a cost of $O_\beta(1)$ exceptions. At any
+remaining ordinary prime $p\ge5$ an exceptional root is rational
+over $\Q_p$ by Theorem~\ref{D}. Its marked parameter is unramified
+by Hensel's lemma away from $0,1728$ (exclude these reductions).
+Thus its Serre--Tate parameter is trivial since $W$ contains no
+nontrivial $p$-power roots of unity. Its endomorphism ring equals
+that of the reduction, which contains Frobenius over $\F_p$.
+Hence $N\le4p$, impossible for $p\le Y$. Elkies
+\cite[Theorem B]{Elk91} bounds the remaining supersingular primes
+by $O_\beta(Y^{3/4})$.
+
+For the original range of $\eta$, on all remaining discriminants
+\eqref{integral} gives
 \begin{align*}
  \sum_{p\le Y} M_p(D)
  &\le C_E\sum_{p\le Y}\frac{\log p}{p}
- + C_E\pi(Y)N^{-10^{-6}}\log(2N)
+ + C_E\pi(Y)N^{-10^{-4}}\log(2N)
  +\frac{A\pi(Y)\log N}{h}\\
  &\le (C_E\eta+o(1))\log N
 \end{align*}
 by Mertens' estimate and $h\ge N^{1/3}$ eventually.
+
+For non-CM $\beta$ take $Y=T^{1/1000}$. The closest terms still
+cost $O(\pi(Y)\log N/h)=o(1)$ in total. The remaining ordinary
+terms also cost this much by Theorem~\ref{E}, since $k\log p\le
+\log N$. For a supersingular disc with $p\nmid f$,
+\eqref{crude} and \eqref{shallow} bound the truncated mean by
+$O((\log N)/p)$. For $p\mid f$ the same bound follows from
+\eqref{descend} and $B_p(D_0,z_0)\ll1$. Outside finitely many
+primes these discs can contribute only at primes below a good
+supersingular place of a curve with invariant $\beta$ over
+$\Q(\beta)$. Their reciprocal sum converges by \eqref{F3}.
+For each fixed prime the truncated mean is $O(1)$ by
+Theorem~\ref{E}. Splitting off finitely many primes and then
+letting the reciprocal tail tend to zero gives
+$\sum_{p\le Y}M_p(D)=o(\log N)$ uniformly.
 Now \eqref{transferF} gives the claim. When $w$ has no interior pole
 it is integral over $k[J]$. Away from a fixed finite set all
 valuations of its CM values are nonnegative, so no cancellation is
@@ -2458,7 +2530,7 @@ $U_v=\sum_i R_v(j_i;\alpha)^+$ and $T_p^*=\max_{v\mid p}T_v$,
 where $x^+=\max(x,0)$. Write $g$ for the primitive integral
 minimal polynomial of $\alpha$ with leading coefficient $a>0$.
 
-\begin{theorem}\label{I}
+\begin{proposition}\label{resultant}
 For any root $z$ of $H_D$,
 \begin{align}
  \mathcal B_D:=\log|\operatorname{Res}(g,H_D)|
@@ -2477,7 +2549,7 @@ nonelliptic supersingular disc the pointwise question reduces to
 finite rational approximation exponent in \eqref{rationaldir}.
 Along matched prime-to-$p$ isogenies depth propagates as in
 \eqref{propagate}, with local conjugate return under \eqref{return}.
-\end{theorem}
+\end{proposition}
 \begin{proof}[Proof of the global assertions]
 The resultant is nonzero. At each finite place,
 $U_v=-\log|H_D(\alpha)|_v+h\log^+|\alpha|_v$ by monicity
@@ -2632,7 +2704,7 @@ as abstract nonnegative masses, $\lfloor h\log N/\log p\rfloor
 \log p$ at a single degree-one place and zero elsewhere.
 This illustrates the limitation of the inequalities alone.
 
-\subsection{Fixed-prime approximation in Theorem I}
+\subsection{Fixed-prime approximation}
 Suppose $p\ge5$ and non-CM $\alpha\in\Q_p$ reduces to a
 supersingular value other than $0,1728$. Write $\theta$ for its
 single marked coordinate from \eqref{direction}. For primitive
@@ -2813,8 +2885,15 @@ $T$, then sum over $\tau$, counting witnesses of norm $p$. This gives
  A_S(T)=o(T/\log T).
 \end{equation}
 We use only \eqref{F7} for the underlying rational primes.
-Keep \eqref{sum}, \eqref{F5} and the same batch deletion.
-Set $\beta=\kappa=10^{-6}$. For supersingular places above
+Use the alternative height proof below for \eqref{F5}, losing
+at most $n_F$ rows, and retain \eqref{sum} and the batch deletion.
+At each integral place above $p\le Y$ on a surviving row the
+deepest root costs at most $T_X$. By \eqref{integral} and
+Theorem~\ref{E} all other roots together cost $O(h_f)=O(X)$.
+Thus these places contribute $O_Y(X^2)=o_Y(X^2\log X)$ in total.
+This route uses neither \cite{BHK} nor \cite{Hab} nor the
+dispersal theorem of \cite{HMS}.
+Set $\beta=\kappa=10^{-4}$. For supersingular places above
 $Y<p\le X^\beta$, including $p\mid f$, the closest root on a
 surviving row costs at most $T_X$. By \eqref{integral} and
 Theorem~\ref{E} the whole row at this place costs
@@ -3095,7 +3174,9 @@ factor bounds, commutator norms and 867 same-disc pairs including
 an off-disc lift, the two neighborhoods on a fixed isogeny branch
 and failure of uniqueness at a bad prime. At 31 the test uses
 rational parameters, with CM density proved separately. These
-finite tests do not establish deformation theory, transcendence
+checks also test the Hurwitz covolume, Hessian parity, the
+coefficient $12$ in the lower bound for $D=-4\ell^2$ and the
+exponents in Section~\ref{ranges}. Finite tests do not establish deformation theory, transcendence
 or asymptotic estimates.
 
 \begin{thebibliography}{99}
@@ -3103,6 +3184,16 @@ or asymptotic estimates.
 Y. Bilu, P. Habegger and L. K\"uhne,
 \emph{No singular modulus is a unit},
 Int. Math. Res. Not. IMRN (2020), no. 24, 10005--10041.
+
+\bibitem{Campagna}
+F. Campagna, \emph{Effective bounds on differences of singular moduli
+that are $S$-units}, Math. Proc. Cambridge Philos. Soc.
+\textbf{174} (2023), no. 2, 415--450,
+\href{https://arxiv.org/abs/2102.06396}{arXiv:2102.06396} (2021).
+
+\bibitem{Charles}
+F. Charles, \emph{Exceptional isogenies between reductions of pairs
+of elliptic curves}, Duke Math. J. \textbf{167} (2018), no. 11, 2039--2072.
 
 \bibitem{Cox}
 D. A. Cox, \emph{Primes of the Form $x^2+ny^2$},

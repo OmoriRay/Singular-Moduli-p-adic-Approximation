@@ -713,6 +713,67 @@ def boundary_checks():
     print("Boundaries: off-disc at 23, two exceptions at 2, reverse branch at 31")
 
 
+def publication_checks():
+    # In the Hurwitz basis 1,i,j,(1+i+j+k)/2, trace zero forces
+    # the last coefficient to be -2 times the first.
+    def det(a, b, c, d, e, f):
+        return a*b*c + 2*d*e*f - a*f*f - b*e*e - c*d*d
+
+    # Columns i, j, 1-2*(1+i+j+k)/2 in imaginary coordinates.
+    basis = ((1, 0, 0), (0, 1, 0), (-1, -1, -1))
+    gram = [[sum(x*y for x, y in zip(u, v)) for v in basis] for u in basis]
+    (a, d, e), (_, b, f), (_, _, c) = gram
+    assert det(a, b, c, d, e, f) == Fraction(2, 2)**2
+    for a, b, c, d, e, f in product(range(3), repeat=6):
+        assert det(2*a, 2*b, 2*c, d, e, f) % 2 == 0
+
+    theta, split = Fraction(1, 2500), Fraction(1, 400)
+    kappa, eta = Fraction(1, 10000), Fraction(1, 1000)
+    saving = (1-2*split)/40
+    assert split/3 > 2*theta and saving-60*theta == Fraction(7, 8000) > 2*theta
+    assert split*(Fraction(1, 2)-Fraction(1, 12)) > eta >= theta
+    assert 21*eta + split/1000 < saving
+    assert theta/4 == kappa < theta/3-Fraction(1, 40000)
+    # (R-3/2)/(R+2) increases for R >= 3.
+    assert theta*Fraction(3, 10) >= kappa and 2*kappa <= 1
+
+    # Full reductions split over F_p for these four primes. Check
+    # multiplicities even in discs with no Q_p-rational lift.
+    anchors = sharp = 0
+    for ell, p in product((5, 7, 11, 13, 17, 19, 23, 29, 31), (3, 7, 11, 19)):
+        if ell == p:
+            continue
+        poly = H(-4*ell*ell)
+        h = len(poly)-1
+        assert h == (ell-chi(-4, ell))//2
+        mass = Fraction(12, p-1)
+        discs = {}
+        for j in range(p):
+            m = next(i for i, x in enumerate(shift(poly, j)) if x % p)
+            if not m:
+                continue
+            delta = 6 if p == 3 else 3 if j == 0 else 2 if j == 1728 % p else 1
+            # Spectral estimate from the single starting class 1728.
+            start = 6 if p == 3 else 2
+            error = abs(Fraction(delta*m, h)-mass)
+            horizontal = 1+chi(-4, ell)
+            discs[j] = m, delta
+            # Square twice to compare with (2*sqrt(ell)+horizontal)
+            # times sqrt(delta*(start-mass)) using exact fractions.
+            scale = delta*(start-mass)
+            excess = (2*h*error)**2 - (4*ell+horizontal**2)*scale
+            assert max(0, excess)**2 <= 16*ell*horizontal**2*scale**2
+        assert sum(m for m, _ in discs.values()) == h
+        for z in rational_roots(poly, p, 128):
+            m, delta = discs[z % p]
+            v = val(shift(poly, z)[1], p)
+            assert delta*(m-1) <= v < 128
+            anchors += 1
+            sharp += v == delta*(m-1) and m > 1 and delta*m == h*mass
+    assert sharp and anchors
+    print(f"Publication checks: Hurwitz, parity, exponents, {anchors} anchors, {sharp} sharp")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Checks require Python without -O")
@@ -729,6 +790,7 @@ def main():
     recurrences()
     uniform_gap(samples)
     boundary_checks()
+    publication_checks()
     print("PASS: v4 finite checks")
 
 

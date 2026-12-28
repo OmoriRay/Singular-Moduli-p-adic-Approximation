@@ -2,11 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25656611.svg)](https://doi.org/10.5281/zenodo.25656611)
 
-Paper 5, version 4.0.0, December 27, 2026.
+Paper 5, version 4.1.0, December 29, 2026.
 
 **Sole responsible author** omoriray
 
-The v4.0.0 release candidate uses the [concept DOI](https://doi.org/10.5281/zenodo.25656611).
+The v4.1.0 release candidate uses the [concept DOI](https://doi.org/10.5281/zenodo.25656611).
 The [v1.0.0 record](https://doi.org/10.5281/zenodo.25656612) remains available.
 
 **Methodology and AI Assistance Disclosure** appears in
@@ -27,12 +27,12 @@ The journal template retains commented contact fields for submission.
   for all sufficiently large x, over every number field, for a geometrically
   non-CM elliptic curve and any prescribed imaginary quadratic field.
   It counts ordinary and supersingular places together.
-- Proposition 1.1 gives a supersingular bound over the rationals
+- The prime-conductor remark in Section 1.2 gives a supersingular bound over the rationals
   infinitely often. It assumes positive upper relative density of prime
   conductors whose numerator factors above a fixed cutoff are all good
   supersingular primes. Neither result assumes an approximation conjecture.
   The [companion preprint](https://github.com/OmoriRay/Supersingular-Primes-Quadratic-Splitting)
-  gives an unconditional supersingular bound at a different rate.
+  [v5.0.0](https://doi.org/10.5281/zenodo.25675135) gives an unconditional supersingular bound at a different rate.
 - Theorems B and C cover ordinary and nonintegral centers and uniform
   separation, including primes 2 and 3. Theorem D bounds exceptional
   discriminants for A > 6 and gives local rigidity for A >= 6.
@@ -43,9 +43,14 @@ The journal template retains commented contact fields for submission.
   for A > 1 within one CM field, uniformly in that field. Same-D
   uniqueness and local rationality at A = 2 require good primes.
 - Theorem E bounds the orbit average after omitting one closest root.
+  The bound is O((log p)/p + N^(-1/10000) log(2N)). For D = -4 ell^2
+  with ell prime and p = 3 mod 4 distinct from ell, every anchor gives
+  at least (12/(p-1) - O(ell^(-1/2))) log p. The prime term has optimal order.
   Corollary 3.4 gives an iterated-logarithm count of exceptional class
   polynomial values. The locally rational closest root remains open
-  for general non-CM algebraic centers.
+  for general non-CM algebraic centers. See the [G-functions companion
+  v4.0.0](https://github.com/OmoriRay/G-Functions-p-adic-Singular-Moduli)
+  for special families and full orbit moments.
 - Theorem F gives an unconditional O(1 + log* X) bound for order
   discriminants up to X admitting an S-unit value of u = f - alpha
   at a CM point. Here f is a modular function defined over the algebraic
@@ -56,18 +61,21 @@ The journal template retains commented contact fields for submission.
   [T, 2T] satisfy the following bound. For each admissible CM value,
   its numerator ideal has a prime divisor of residue characteristic
   greater than T^eta, using 1/u if the chosen interior point is a pole.
+  Corollary 4.1 permits eta = 1/1000 for a non-CM zero center beta.
+  For rational non-CM beta the exception count is O_beta(T^(3/4000)).
   Rational field norms can lose these primes by cancellation. The
   field-norm conclusion holds for functions without interior poles.
 - Theorem G gives local degree and Katz tests, high conductor bounds
   and density-one screening at level zero. Theorem H constructs
   transcendental centers with arbitrary approximation rates in every
   supersingular disc, including at 2 and 3.
-- Theorem I counts O(X^(3/2)) exceptional prime-discriminant pairs
+- Proposition 5.3 counts O(X^(3/2)) exceptional prime-discriminant pairs
   for each A > 0. It also gives a fixed-prime rational approximation
   criterion and local isogeny propagation with a conjugate return test.
 
 Appendix A gives a second proof of Theorem A using qualitative density
-zero and Theorem E, plus a primitive-ideal estimate for batch heights.
+zero, Theorem E and a primitive-ideal estimate for batch heights.
+This proof requires no dispersal theorem.
 Appendix B describes all six supplementary verification scripts.
 
 ## Reproduce
